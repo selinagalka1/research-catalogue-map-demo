@@ -16,6 +16,14 @@ test("extracts a signed cover from the metadata preview", () => {
   assert.equal(result.expiresAt, expiry * 1000);
 });
 
+test("extracts the poster of a video cover", () => {
+  const expiry = Math.floor((Date.now() + 7 * day) / 1000);
+  const url = `https://media.researchcatalogue.net/poster.png?_expiration=${expiry}&amp;_hash=abc`;
+  const result = parseCover(page(`<div class="meta-media-preview"><div class="tool-video" data-media--jwplayer-image-value="${url}"></div></div>`));
+  assert.equal(result.url, url.replace("&amp;", "&"));
+  assert.equal(result.expiresAt, expiry * 1000);
+});
+
 test("handles missing covers but rejects unexpected pages and unsafe or expired URLs", () => {
   assert.equal(parseCover(page("<p>No cover</p>")), null);
   assert.throws(() => parseCover("<h1>Login</h1>"), /not an exposition/);

@@ -16,7 +16,8 @@ function parseCover(html) {
   }
   const preview = html.match(/<div\b[^>]*class=["'][^"']*\bmeta-media-preview\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
   if (!preview) return null;
-  const image = preview[1].match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
+  const image = preview[1].match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)
+    || preview[1].match(/\bdata-media--jwplayer-image-value=["']([^"']+)["']/i);
   if (!image) throw new Error("Cover preview has no image URL");
   const url = new URL(image[1].replace(/&amp;/gi, "&"), SITE);
   if (url.protocol !== "https:" || !["www.researchcatalogue.net", "media.researchcatalogue.net"].includes(url.hostname)) {
