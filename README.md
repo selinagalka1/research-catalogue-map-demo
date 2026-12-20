@@ -83,7 +83,7 @@ All results refer to the version presented at CRASH. Its lists of published expo
 - **Text and covers only:** video and audio are counted, not analysed. Cover similarity reflects surface features; identical journal templates appear very similar.
 - **Map distortion:** the 2D map distorts distances; 24% of the closest neighbours lie far apart on it. The lists are exact; the map is for orientation.
 - **AI texts:** AI summaries and keywords can be wrong.
-- **Cover images:** they are loaded from the RC through signed links, which expired on 8 December 2026, so the demo no longer displays them. The cover similarity signal still works.
+- **Cover images:** loaded from the RC through expiring signed links. Missing or unavailable covers fall back to placeholders; cover similarity still works.
 - **Small checks:** one rater, 10 expositions, 30 summaries. Only what the demo finds was checked, not what it misses.
 - **Data snapshot:** the RC from 1 November 2026; newer work is missing.
 
@@ -98,6 +98,8 @@ python3 -m http.server -d app/map 8000   # then open http://localhost:8000
 ```
 
 The "Ask the catalogue" chat shown at the event needs a server and the cluster's language models. It is not part of this repository, and its button stays hidden.
+
+GitHub Pages is deployed by `.github/workflows/pages.yml` on pushes to `main` and daily. The workflow refreshes known cover URLs from RC metadata pages, at most one request per second, caching URLs until two days before expiry. It stores no images; browsers load visible covers directly from RC. The first run may take around 40 minutes. A failed refresh stops deployment and retains completed lookups in the GitHub Actions cache for the next run. Local checkouts start with placeholders; run `node scripts/refresh-covers.cjs` to generate fresh URLs locally (Node.js 20 or newer).
 
 ## Rebuilding the data
 

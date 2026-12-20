@@ -1,0 +1,1 @@
+window.COVER_DATA = {};

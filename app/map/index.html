@@ -281,6 +281,9 @@ aside a:hover { text-decoration: underline; }
 .ex-head h2 { font-size: 21px; }
 .ex-head .meta { margin: 0; }
 .cover-sm { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--line); }
+.cover-placeholder { display: block; overflow: hidden; }
+.cover-placeholder img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover-compare { width: 120px; height: 90px; border-radius: 4px; border: 1px solid var(--line); background: var(--line); }
 aside h3#simhead { font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 20px 0 4px; line-height: 1.3; }
 aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
 .item .txt > a { font-size: 15px; font-weight: 600; line-height: 1.3; }
@@ -391,6 +394,7 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
 </main>
 <script src="map-data.js?v=202611301838"></script>
 <script src="rec-data.js?v=202611301838"></script>
+<script src="cover-data.js"></script>
 <script src="concept-data.js?v=202611301838"></script>
 <script src="summary-data.js?v=202611301838"></script>
 <script src="kind-data.js?v=202612011045"></script>
@@ -552,16 +556,32 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
   const G = 64, grid = Array.from({ length: G * G }, () => []);
   P.forEach((p, i) => grid[Math.min(G - 1, p[F.y] * G | 0) * G + Math.min(G - 1, p[F.x] * G | 0)].push(i));
   // ---- Cover images as circles when zoomed in (only those in view, at most 500, loaded lazily) ----
-  const coverCache = new Map(); let coverRedraw = false;
+  const coverCache = new Map(), coverQueue = []; let coverRedraw = false, coverLoading = 0;
   const coverRadius = () => Math.min(30, 4.5 * Math.sqrt(scale));
-  const coversOn = () => $("covers").checked && window.REC_DATA && REC_DATA.thumb;
+  const coversOn = () => $("covers").checked && window.COVER_DATA;
+  function loadQueuedCovers() {
+    while (coverLoading < 6 && coverQueue.length) {
+      const { i, im } = coverQueue.shift(), p = P[i], r = coverRadius();
+      const x = sx(p[F.x]), y = sy(p[F.y]), url = coverUrl(i);
+      if (!coversOn() || !visible(p) || !url || x < -r || x > W + r || y < -r || y > H + r) {
+        coverCache.delete(i);
+        continue;
+      }
+      coverLoading++;
+      im.onload = im.onerror = (event) => {
+        coverLoading--;
+        if (event.type === "error") im.failed = true;
+        if (!coverRedraw) { coverRedraw = true; requestAnimationFrame(() => { coverRedraw = false; draw(); }); }
+        loadQueuedCovers();
+      };
+      im.src = url;
+    }
+  }
   function coverImage(i) {
     let im = coverCache.get(i);
     if (!im) {
       im = new Image(); im.decoding = "async";
-      im.onload = () => { if (!coverRedraw) { coverRedraw = true; requestAnimationFrame(() => { coverRedraw = false; draw(); }); } };
-      im.onerror = () => { im.failed = true; };
-      im.src = coverUrl(i); coverCache.set(i, im);
+      coverCache.set(i, im); coverQueue.push({ i, im }); loadQueuedCovers();
     }
     return im.complete && im.naturalWidth && !im.failed ? im : null;
   }
@@ -610,9 +630,12 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
   // ---- side panel ----
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const portalName = (p) => p[F.portal] >= 0 ? data.portals[p[F.portal]] : "";
-  // Cover thumbnails (from poz's fetch_thumbnails.py, via rec-data.js). Signed RC links: they expire (8 Dec 2026).
-  const coverUrl = (i) => (window.REC_DATA && REC_DATA.thumb && REC_DATA.thumb[i]) || "";
-  const thumbImg = (i) => coverUrl(i) ? `<img class="thumb" src="${esc(coverUrl(i))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "";
+  const coverUrl = (i) => {
+    const cover = window.COVER_DATA && COVER_DATA[P[i][F.id]];
+    return cover && cover.expiresAt > Date.now() ? cover.url : "";
+  };
+  const coverImg = (i, cls, alt = "") => `<span class="${cls} cover-placeholder">${coverUrl(i) ? `<img src="${esc(coverUrl(i))}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+  const thumbImg = (i) => coverImg(i, "thumb");
   // AI summaries (summarize.py, exported by export_summaries.py): always labelled "AI".
   const SUMM = window.SUMMARY_DATA || { summary: {}, ai_keywords: {} };
   const summaryOf = (i) => SUMM.summary[i] || "";
@@ -658,7 +681,7 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
     return `<details class="why"><summary>Why similar?</summary><div class="why-box">
       <p><b>Shared keywords:</b> ${shared.length ? shared.map(k => `<span class="chip">${esc(k)}</span>`).join("") : "<span class=\"meta\">none</span>"}</p>
       ${w && w[3].length ? `<p><b>Both mention:</b> ${w[3].map(esc).join(" · ")}</p>` : ""}
-      ${REC.thumb && REC.thumb[i] && REC.thumb[o.j] ? `<p><b>Covers:</b></p><div style="display:flex;gap:8px;margin-bottom:6px">${[i, o.j].map(x => `<img src="${esc(REC.thumb[x])}" alt="Cover of ${esc(P[x][F.title])}" loading="lazy" style="width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">`).join("")}</div>` : ""}
+      ${REC.thumb && REC.thumb[i] && REC.thumb[o.j] ? `<p><b>Covers:</b></p><div style="display:flex;gap:8px;margin-bottom:6px">${[i, o.j].map(x => coverImg(x, "cover-compare", `Cover of ${P[x][F.title]}`)).join("")}</div>` : ""}
       <p class="meta" style="margin:6px 0 2px">How rare each kind of similarity is among random pairs:</p>
       ${sig}</div></details>`;
   }
@@ -906,7 +929,7 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
       h += chatHtml();
     } else if (selected >= 0) {
       const p = P[selected];
-      h += `<div class="ex-head">${coverUrl(selected) ? `<img class="cover-sm" src="${esc(coverUrl(selected))}" alt="Cover of ${esc(p[F.title] || "this exposition")}" onerror="this.remove()">` : ""}<div><h2>${esc(p[F.title] || "(untitled)")}</h2>
+      h += `<div class="ex-head">${coverImg(selected, "cover-sm", `Cover of ${p[F.title] || "this exposition"}`)}<div><h2>${esc(p[F.title] || "(untitled)")}</h2>
         <p class="meta">${authorsFull(selected) ? `<b style="color:var(--ink)">${esc(authorsFull(selected))}</b><br>` : ""}${[p[F.year], portalName(p), p[F.status]].filter(Boolean).map(esc).join(" · ")}<br>Theme: ${esc(T[p[F.theme]].name)}</p></div></div>
         ${(() => {
           const sm = summaryOf(selected), aik = SUMM.ai_keywords[selected] || [], auk = (window.REC_DATA && REC_DATA.kw[selected]) || [];

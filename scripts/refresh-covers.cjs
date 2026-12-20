@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+const fs = require("node:fs");
+const path = require("node:path");
+
+const SITE = "https://www.researchcatalogue.net";
+const CACHE = "data/cover-url-cache.json";
+const OUTPUT = "app/map/cover-data.js";
+const DAY = 24 * 60 * 60 * 1000;
+const REFRESH_BEFORE = 2 * DAY;
+
+class CoverUnavailableError extends Error {}
+
+function parseCover(html) {
+  if (!/class=["'][^"']*\bmeta-headline\b/.test(html)) {
+    throw new Error("Response is not an exposition metadata page");
+  }
+  const preview = html.match(/<div\b[^>]*class=["'][^"']*\bmeta-media-preview\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+  if (!preview) return null;
+  const image = preview[1].match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
+  if (!image) throw new Error("Cover preview has no image URL");
+  const url = new URL(image[1].replace(/&amp;/gi, "&"), SITE);
+  if (url.protocol !== "https:" || !["www.researchcatalogue.net", "media.researchcatalogue.net"].includes(url.hostname)) {
+    throw new Error("Unexpected cover image host");
+  }
+  const expiration = url.searchParams.get("_expiration");
+  if (!expiration || !/^\d+$/.test(expiration)) throw new Error("Cover URL has no valid expiry");
+  const expiresAt = Number(expiration) * 1000;
+  if (!Number.isSafeInteger(expiresAt) || expiresAt <= Date.now() + REFRESH_BEFORE) {
+    throw new Error("Cover URL expires too soon");
+  }
+  return { url: url.href, expiresAt };
+}
+
+function shouldRefresh(entry, now) {
+  return !entry || (entry.url ? entry.expiresAt <= now + REFRESH_BEFORE : entry.retryAt <= now);
+}
+
+async function fetchCover(id) {
+  const response = await fetch(`${SITE}/researches/${id}`, {
+    headers: { "User-Agent": "research-catalogue-map-demo/1.0" },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (response.status === 404 || response.status === 410) return null;
+  if (response.status === 403) throw new CoverUnavailableError(`Metadata request for ${id} returned HTTP 403`);
+  if (!response.ok) throw new Error(`Metadata request for ${id} returned HTTP ${response.status}`);
+  try {
+    return parseCover(await response.text());
+  } catch (error) {
+    throw new CoverUnavailableError(`Could not resolve cover for exposition ${id}`, { cause: error });
+  }
+}
+
+function loadData(filename, variable) {
+  const source = fs.readFileSync(filename, "utf8");
+  const prefix = `window.${variable} = `;
+  if (!source.startsWith(prefix)) throw new Error(`Unexpected format in ${filename}`);
+  return JSON.parse(source.slice(prefix.length).replace(/;\s*$/, ""));
+}
+
+async function main() {
+  const map = loadData("app/map/map-data.js", "MAP_DATA");
+  const rec = loadData("app/map/rec-data.js", "REC_DATA");
+  const idIndex = map.fields.indexOf("id");
+  if (idIndex < 0 || !rec.thumb) throw new Error("Missing exposition IDs or thumbnail data");
+  const ids = Object.keys(rec.thumb).map(i => {
+    const id = map.points[Number(i)]?.[idIndex];
+    if (!Number.isSafeInteger(id) || id <= 0) throw new Error(`Invalid exposition ID at index ${i}`);
+    return id;
+  });
+  const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, "utf8")) : {};
+  fs.mkdirSync(path.dirname(CACHE), { recursive: true });
+  const save = () => fs.writeFileSync(CACHE, JSON.stringify(cache));
+  let fetched = 0, missing = 0, consecutiveErrors = 0;
+  try {
+    for (const id of ids) {
+      if (!shouldRefresh(cache[id], Date.now())) continue;
+      const start = Date.now();
+      fetched++;
+      try {
+        const cover = await fetchCover(id);
+        consecutiveErrors = 0;
+        cache[id] = cover || { retryAt: Date.now() + DAY };
+        if (!cover) missing++;
+      } catch (error) {
+        if (!(error instanceof CoverUnavailableError)) throw error;
+        delete cache[id];
+        missing++;
+        consecutiveErrors++;
+        console.warn(error);
+        if (consecutiveErrors >= 5) throw new Error("Too many consecutive cover resolution errors; stopping refresh");
+      }
+      if (fetched % 25 === 0) {
+        save();
+        console.log(`Refreshed ${fetched} cover URLs (${missing} unavailable)`);
+      }
+      await new Promise(resolve => setTimeout(resolve, Math.max(0, 1000 - (Date.now() - start))));
+    }
+  } finally {
+    save();
+  }
+  const covers = {};
+  for (const id of ids) {
+    const entry = cache[id];
+    if (entry?.url && entry.expiresAt > Date.now()) covers[id] = entry;
+  }
+  fs.writeFileSync(OUTPUT, `window.COVER_DATA = ${JSON.stringify(covers)};\n`);
+  console.log(`Published ${Object.keys(covers).length} covers; refreshed ${fetched}, unavailable ${missing}.`);
+}
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error("Cover refresh failed:", error);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { parseCover, shouldRefresh, fetchCover, main };

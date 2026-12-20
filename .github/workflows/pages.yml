@@ -1,10 +1,12 @@
-# Publishes the demo (app/map) to GitHub Pages on every push to main.
+# Publishes the demo and refreshes signed cover URLs.
 # One-time setup: Settings → Pages → Source: "GitHub Actions".
 name: Deploy demo to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -14,7 +16,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -24,6 +26,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/cover-url-cache.json
+          key: cover-urls-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cover-urls-v1-
+      - id: refresh
+        run: node scripts/refresh-covers.cjs
+      - uses: actions/cache/save@v4
+        if: always() && steps.refresh.outcome != 'skipped'
+        with:
+          path: data/cover-url-cache.json
+          key: cover-urls-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
