@@ -24,6 +24,17 @@ test("extracts the poster of a video cover", () => {
   assert.equal(result.expiresAt, expiry * 1000);
 });
 
+test("uses the first image in the copyright section only when there is no cover", () => {
+  const expiry = Math.floor((Date.now() + 7 * day) / 1000);
+  const section = `<div class="simple-media-copyright"><div><div class="thumb"></div></div><div><div class="thumb"><img src="/first?_expiration=${expiry}&amp;_hash=abc"></div></div><div><img src="/second?_expiration=${expiry}"></div></div><img src="/outside?_expiration=${expiry}">`;
+  const result = parseCover(page(section));
+  assert.equal(result.url, `https://www.researchcatalogue.net/first?_expiration=${expiry}&_hash=abc`);
+  assert.equal(result.kind, "media");
+  assert.equal(parseCover(page(preview(`/cover?_expiration=${expiry}`) + section)).kind, undefined);
+  assert.equal(parseCover(page('<div class="simple-media-copyright"><div></div></div><img src="/outside">')), null);
+  assert.throws(() => parseCover(page('<div class="simple-media-copyright"><div></div>')), /incomplete/);
+});
+
 test("handles missing covers but rejects unexpected pages and unsafe or expired URLs", () => {
   assert.equal(parseCover(page("<p>No cover</p>")), null);
   assert.throws(() => parseCover("<h1>Login</h1>"), /not an exposition/);
@@ -56,7 +67,7 @@ test("publishes cached URLs and preserves completed lookups on failure", async t
       if (fs.existsSync(path.join(dir, folder))) fs.rmdirSync(path.join(dir, folder));
     }
   });
-  fs.writeFileSync("app/map/map-data.js", 'window.MAP_DATA = {"fields":["id"],"points":[[123],[456],[789]]};\n');
+  fs.writeFileSync("app/map/map-data.js", 'window.MAP_DATA = {"fields":["id"],"points":[[123],[456],[789],[246]]};\n');
   fs.writeFileSync("app/map/rec-data.js", 'window.REC_DATA = {"thumb":{"0":"old","1":"old","2":"old"}};\n');
   const expiry = Math.floor((Date.now() + 7 * day) / 1000);
   let requests = 0;
@@ -68,14 +79,24 @@ test("publishes cached URLs and preserves completed lookups on failure", async t
   await assert.rejects(main(), /network unavailable/);
   assert.ok(JSON.parse(fs.readFileSync("data/cover-url-cache.json", "utf8"))["123"].url);
   assert.equal(fs.existsSync("app/map/cover-data.js"), false);
-  globalThis.fetch.mock.mockImplementation(async url => new Response(
-    url.endsWith("/456") ? "<h1>Login</h1>" : page("<p>No cover</p>")
-  ));
+  const retried = [];
+  globalThis.fetch.mock.mockImplementation(async url => {
+    retried.push(url);
+    if (url.endsWith("/456")) return new Response("<h1>Login</h1>");
+    if (url.endsWith("/246")) return new Response(page(`<div class="simple-media-copyright"><div><img src="/media?_expiration=${expiry}&amp;_hash=abc"></div></div>`));
+    return new Response(page("<p>No cover</p>"));
+  });
   await main();
   const output = fs.readFileSync("app/map/cover-data.js", "utf8");
   assert.match(output, /"123":/);
   assert.doesNotMatch(output, /"456":/);
   assert.doesNotMatch(output, /"789":/);
-  assert.equal(JSON.parse(fs.readFileSync("data/cover-url-cache.json", "utf8"))["456"], undefined);
+  assert.match(output, /"246":/);
+  const cache = JSON.parse(fs.readFileSync("data/cover-url-cache.json", "utf8"));
+  assert.equal(cache["456"], undefined);
+  assert.equal(cache["246"].kind, "media");
+  assert.ok(cache["789"].retryAt >= Date.now() + 6 * day);
+  assert.equal(retried.some(url => url.endsWith("/123")), false);
+  assert.equal(retried.some(url => url.endsWith("/246")), true);
   assert.equal(requests, 2);
 });

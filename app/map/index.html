@@ -313,7 +313,7 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
         <!-- Public version: work in progress is not included (scripts/published_only.py), so the switch is hidden; the script code still reads it. -->
         <label style="display:none" data-help="Work in progress|Not published yet: often unfinished, and some of it needs a login to open."><input type="checkbox" id="wip"> Work in progress <small data-kn="w"></small></label>
       </div></details>
-    <label data-help="Covers on the map|When you zoom in, expositions with a cover image are drawn as round covers, with a ring in their colour. Images load from the Research Catalogue."><input type="checkbox" id="covers" checked> covers</label>
+    <label data-help="Images on the map|When you zoom in, expositions are drawn with their cover or, if they have none, an image from the exposition. Images load from the Research Catalogue."><input type="checkbox" id="covers" checked> images</label>
     <button type="button" id="conbtn" hidden aria-pressed="false" data-help="Concepts|Browse 721 concepts made from the authors’ own keywords (used by 5+ authors, cleaned and merged across spellings and languages): by theme, most used, hidden (often untagged) or rising.">Concepts</button>
     <button type="button" id="aboutbtn" aria-haspopup="dialog">About</button>
     <button type="button" id="askbtn" aria-pressed="false" hidden data-help="Ask the catalogue|Ask in your own words. An AI answers only from the 8 best-matching expositions and cites each claim. Live demo only; it can be wrong.">Ask the catalogue</button>
@@ -337,7 +337,7 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
     <h3>Licences and rights</h3>
     <p>Every exposition belongs to its authors and carries their own licence. Of the published expositions shown here:</p>
     <table><tr><td>All rights reserved</td><td>49%</td></tr><tr><td>CC BY-NC-ND (may be shared with credit, not commercially, not changed)</td><td>47%</td></tr><tr><td>Other Creative Commons or public domain</td><td>3%</td></tr></table>
-    <p>So this page shows only what is needed to find work: titles, author names, years, portals, author keywords, single shared words, and a link to each exposition. <b>Abstracts and texts are not shown</b>; read them on the RC. Cover images are loaded directly from the RC, not copied. The <b>AI summaries</b> are short descriptions written by an AI from the texts; they are always marked “AI”.</p>
+    <p>So this page shows only what is needed to find work: titles, author names, years, portals, author keywords, single shared words, and a link to each exposition. <b>Abstracts and texts are not shown</b>; read them on the RC. Covers, or images from expositions without covers, are loaded directly from the RC, not copied. The <b>AI summaries</b> are short descriptions written by an AI from the texts; they are always marked “AI”.</p>
     <p>This is a research prototype from a hackathon, not an official service of the Research Catalogue. Our code is open source (MIT licence); the RC data, texts and images are not part of it.</p>
 
     <h3>What we did</h3>
@@ -630,11 +630,15 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
   // ---- side panel ----
   const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const portalName = (p) => p[F.portal] >= 0 ? data.portals[p[F.portal]] : "";
-  const coverUrl = (i) => {
+  const coverEntry = (i) => {
     const cover = window.COVER_DATA && COVER_DATA[P[i][F.id]];
-    return cover && cover.expiresAt > Date.now() ? cover.url : "";
+    return cover && cover.expiresAt > Date.now() ? cover : null;
   };
-  const coverImg = (i, cls, alt = "") => `<span class="${cls} cover-placeholder">${coverUrl(i) ? `<img src="${esc(coverUrl(i))}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ""}</span>`;
+  const coverUrl = (i, coverOnly = false) => {
+    const cover = coverEntry(i);
+    return cover && (!coverOnly || cover.kind !== "media") ? cover.url : "";
+  };
+  const coverImg = (i, cls, alt = "", coverOnly = false) => `<span class="${cls} cover-placeholder"${!coverOnly && coverEntry(i)?.kind === "media" ? ' title="Image from the exposition, not a cover"' : ""}>${coverUrl(i, coverOnly) ? `<img src="${esc(coverUrl(i, coverOnly))}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ""}</span>`;
   const thumbImg = (i) => coverImg(i, "thumb");
   // AI summaries (summarize.py, exported by export_summaries.py): always labelled "AI".
   const SUMM = window.SUMMARY_DATA || { summary: {}, ai_keywords: {} };
@@ -681,7 +685,7 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
     return `<details class="why"><summary>Why similar?</summary><div class="why-box">
       <p><b>Shared keywords:</b> ${shared.length ? shared.map(k => `<span class="chip">${esc(k)}</span>`).join("") : "<span class=\"meta\">none</span>"}</p>
       ${w && w[3].length ? `<p><b>Both mention:</b> ${w[3].map(esc).join(" · ")}</p>` : ""}
-      ${REC.thumb && REC.thumb[i] && REC.thumb[o.j] ? `<p><b>Covers:</b></p><div style="display:flex;gap:8px;margin-bottom:6px">${[i, o.j].map(x => coverImg(x, "cover-compare", `Cover of ${P[x][F.title]}`)).join("")}</div>` : ""}
+      ${REC.thumb && REC.thumb[i] && REC.thumb[o.j] ? `<p><b>Covers:</b></p><div style="display:flex;gap:8px;margin-bottom:6px">${[i, o.j].map(x => coverImg(x, "cover-compare", `Cover of ${P[x][F.title]}`, true)).join("")}</div>` : ""}
       <p class="meta" style="margin:6px 0 2px">How rare each kind of similarity is among random pairs:</p>
       ${sig}</div></details>`;
   }
@@ -929,7 +933,8 @@ aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
       h += chatHtml();
     } else if (selected >= 0) {
       const p = P[selected];
-      h += `<div class="ex-head">${coverImg(selected, "cover-sm", `Cover of ${p[F.title] || "this exposition"}`)}<div><h2>${esc(p[F.title] || "(untitled)")}</h2>
+      h += `<div class="ex-head">${coverImg(selected, "cover-sm", `${coverEntry(selected)?.kind === "media" ? "Image from" : "Cover of"} ${p[F.title] || "this exposition"}`)}<div><h2>${esc(p[F.title] || "(untitled)")}</h2>
+        ${coverEntry(selected)?.kind === "media" ? '<p class="meta">Image from the exposition (not a cover)</p>' : ""}
         <p class="meta">${authorsFull(selected) ? `<b style="color:var(--ink)">${esc(authorsFull(selected))}</b><br>` : ""}${[p[F.year], portalName(p), p[F.status]].filter(Boolean).map(esc).join(" · ")}<br>Theme: ${esc(T[p[F.theme]].name)}</p></div></div>
         ${(() => {
           const sm = summaryOf(selected), aik = SUMM.ai_keywords[selected] || [], auk = (window.REC_DATA && REC_DATA.kw[selected]) || [];

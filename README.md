@@ -83,7 +83,7 @@ All results refer to the version presented at CRASH. Its lists of published expo
 - **Text and covers only:** video and audio are counted, not analysed. Cover similarity reflects surface features; identical journal templates appear very similar.
 - **Map distortion:** the 2D map distorts distances; 24% of the closest neighbours lie far apart on it. The lists are exact; the map is for orientation.
 - **AI texts:** AI summaries and keywords can be wrong.
-- **Cover images:** loaded from the RC through expiring signed links. Missing or unavailable covers fall back to placeholders; cover similarity still works.
+- **Images:** loaded from the RC through expiring signed links. If there is no cover, the first image in the exposition's copyright media list is shown instead; otherwise a placeholder is used. These fallback images are not used in cover similarity.
 - **Small checks:** one rater, 10 expositions, 30 summaries. Only what the demo finds was checked, not what it misses.
 - **Data snapshot:** the RC from 1 November 2026; newer work is missing.
 
@@ -99,7 +99,7 @@ python3 -m http.server -d app/map 8000   # then open http://localhost:8000
 
 The "Ask the catalogue" chat shown at the event needs a server and the cluster's language models. It is not part of this repository, and its button stays hidden.
 
-GitHub Pages is deployed by `.github/workflows/pages.yml` on pushes to `main` and daily. The workflow refreshes known cover URLs from RC metadata pages, at most one request per second, caching URLs until two days before expiry. It stores no images; browsers load visible covers directly from RC. The first run may take around 40 minutes. A failed refresh stops deployment and retains completed lookups in the GitHub Actions cache for the next run. Local checkouts start with placeholders; run `node scripts/refresh-covers.cjs` to generate fresh URLs locally (Node.js 20 or newer).
+GitHub Pages is deployed by `.github/workflows/pages.yml` on pushes to `main` and daily. The workflow refreshes image URLs from RC metadata pages, at most one request per second, caching URLs until two days before expiry and missing images for seven days. It stores no images; browsers load visible images directly from RC. The first run may take around 50 minutes. A failed refresh stops deployment and retains completed lookups in the GitHub Actions cache for the next run. Local checkouts start with placeholders; run `node scripts/refresh-covers.cjs` to generate fresh URLs locally (Node.js 20 or newer).
 
 ## Rebuilding the data
 
@@ -145,7 +145,7 @@ slides.pdf   slides of the presentation at CRASH
 
 ## Data and rights
 
-The RC records, texts and cover images are not part of this repository. The data files in `app/map/` are derived from the RC: titles, author names, years, portals, author keywords, map positions, similarity scores, links to the expositions and covers, and the AI summaries and keywords. Abstracts and texts are not included.
+The RC records, texts and images are not part of this repository. The data files in `app/map/` are derived from the RC: titles, author names, years, portals, author keywords, map positions, similarity scores, links to the expositions and images, and the AI summaries and keywords. Abstracts and texts are not included.
 
 Only published expositions are included. On the Research Catalogue, work in progress is private by default; its authors may share it, change it and withdraw it again. In a check on 20 December 2026, 5 of 100 randomly sampled in-progress expositions no longer opened without login. The version presented at CRASH also contained 3,646 expositions in progress or under review, hidden by default. `scripts/published_only.py` removes them without recomputing anything, so all map positions, scores and lists of published expositions are identical to the presented version.
 

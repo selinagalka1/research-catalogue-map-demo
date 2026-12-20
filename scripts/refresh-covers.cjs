@@ -7,18 +7,40 @@ const CACHE = "data/cover-url-cache.json";
 const OUTPUT = "app/map/cover-data.js";
 const DAY = 24 * 60 * 60 * 1000;
 const REFRESH_BEFORE = 2 * DAY;
+const MISSING_RETRY = 7 * DAY;
 
 class CoverUnavailableError extends Error {}
+
+function mediaSection(html) {
+  const opening = /<div\b[^>]*class=["'][^"']*\bsimple-media-copyright\b[^"']*["'][^>]*>/i.exec(html);
+  if (!opening) return "";
+  const start = opening.index + opening[0].length;
+  const tags = /<\/?div\b[^>]*>/gi;
+  tags.lastIndex = start;
+  let depth = 1, tag;
+  while ((tag = tags.exec(html))) {
+    depth += /^<\//.test(tag[0]) ? -1 : 1;
+    if (depth === 0) return html.slice(start, tag.index);
+  }
+  throw new Error("Copyright media section is incomplete");
+}
 
 function parseCover(html) {
   if (!/class=["'][^"']*\bmeta-headline\b/.test(html)) {
     throw new Error("Response is not an exposition metadata page");
   }
   const preview = html.match(/<div\b[^>]*class=["'][^"']*\bmeta-media-preview\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
-  if (!preview) return null;
-  const image = preview[1].match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i)
-    || preview[1].match(/\bdata-media--jwplayer-image-value=["']([^"']+)["']/i);
-  if (!image) throw new Error("Cover preview has no image URL");
+  let image;
+  let kind;
+  if (preview) {
+    image = preview[1].match(/<img\b[^>]*\ssrc=["']([^"']+)["']/i)
+      || preview[1].match(/\bdata-media--jwplayer-image-value=["']([^"']+)["']/i);
+    if (!image) throw new Error("Cover preview has no image URL");
+  } else {
+    image = mediaSection(html).match(/<img\b[^>]*\ssrc=["']([^"']+)["']/i);
+    if (!image) return null;
+    kind = "media";
+  }
   const url = new URL(image[1].replace(/&amp;/gi, "&"), SITE);
   if (url.protocol !== "https:" || !["www.researchcatalogue.net", "media.researchcatalogue.net"].includes(url.hostname)) {
     throw new Error("Unexpected cover image host");
@@ -29,7 +51,7 @@ function parseCover(html) {
   if (!Number.isSafeInteger(expiresAt) || expiresAt <= Date.now() + REFRESH_BEFORE) {
     throw new Error("Cover URL expires too soon");
   }
-  return { url: url.href, expiresAt };
+  return kind ? { url: url.href, expiresAt, kind } : { url: url.href, expiresAt };
 }
 
 function shouldRefresh(entry, now) {
@@ -60,11 +82,10 @@ function loadData(filename, variable) {
 
 async function main() {
   const map = loadData("app/map/map-data.js", "MAP_DATA");
-  const rec = loadData("app/map/rec-data.js", "REC_DATA");
   const idIndex = map.fields.indexOf("id");
-  if (idIndex < 0 || !rec.thumb) throw new Error("Missing exposition IDs or thumbnail data");
-  const ids = Object.keys(rec.thumb).map(i => {
-    const id = map.points[Number(i)]?.[idIndex];
+  if (idIndex < 0 || !Array.isArray(map.points)) throw new Error("Missing exposition IDs");
+  const ids = map.points.map((point, i) => {
+    const id = point[idIndex];
     if (!Number.isSafeInteger(id) || id <= 0) throw new Error(`Invalid exposition ID at index ${i}`);
     return id;
   });
@@ -80,7 +101,7 @@ async function main() {
       try {
         const cover = await fetchCover(id);
         consecutiveErrors = 0;
-        cache[id] = cover || { retryAt: Date.now() + DAY };
+        cache[id] = cover || { retryAt: Date.now() + MISSING_RETRY };
         if (!cover) missing++;
       } catch (error) {
         if (!(error instanceof CoverUnavailableError)) throw error;
