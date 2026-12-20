@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Catalogue Map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232d5bd7%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M12.5%2018.5%20Q7.5%2020.5%204.5%2025.5%22/%3E%3Cpath%20d%3D%22M14%2019.5%20Q9.5%2024%207.5%2030%20Q6.5%2033%208.5%2033.5%22/%3E%3Cpath%20d%3D%22M16.5%2020.5%20Q14%2028%2012%2035.5%22/%3E%3Cpath%20d%3D%22M18.8%2021%20Q17%2029%2015.5%2034.5%20Q15%2037%2017%2037%22/%3E%3Cpath%20d%3D%22M21.2%2021%20Q23%2029%2024.5%2034.5%20Q25%2037%2023%2037%22/%3E%3Cpath%20d%3D%22M23.5%2020.5%20Q26%2028%2028%2035.5%22/%3E%3Cpath%20d%3D%22M26%2019.5%20Q30.5%2024%2032.5%2030%20Q33.5%2033%2031.5%2033.5%22/%3E%3Cpath%20d%3D%22M27.5%2018.5%20Q32.5%2020.5%2035.5%2025.5%22/%3E%3C/g%3E%3Cpath%20d%3D%22M11%2016.5%20C10%203.5%2C%2030%203.5%2C%2029%2016.5%20C29%2021%2C%2011%2021%2C%2011%2016.5%20Z%22%20fill%3D%22%232d5bd7%22/%3E%3Ccircle%20cx%3D%2216.3%22%20cy%3D%2213.5%22%20r%3D%222.1%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2223.7%22%20cy%3D%2213.5%22%20r%3D%222.1%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2216.8%22%20cy%3D%2213.9%22%20r%3D%221%22%20fill%3D%22%231d1d1b%22/%3E%3Ccircle%20cx%3D%2224.2%22%20cy%3D%2213.9%22%20r%3D%221%22%20fill%3D%22%231d1d1b%22/%3E%3Ccircle%20cx%3D%224.5%22%20cy%3D%2225.5%22%20r%3D%222.3%22%20fill%3D%22%23d2562d%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2235.5%22%20r%3D%222.3%22%20fill%3D%22%231fa3b5%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2235.5%22%20r%3D%222.3%22%20fill%3D%22%23c99a1a%22/%3E%3Ccircle%20cx%3D%2235.5%22%20cy%3D%2225.5%22%20r%3D%222.3%22%20fill%3D%22%23a347c4%22/%3E%3C/svg%3E">
+<meta name="description" content="Every exposition in the Research Catalogue placed by topic: close dots are about similar things.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f7f6f3; --panel: #ffffff; --ink: #1d1d1b; --muted: #5f5e59; --line: #dcdad3;
+  --accent: #2d5bd7; --dot-dim: rgba(29,29,27,.10); --label-bg: rgba(247,246,243,.82);
+  --b-author: #2a7d55; --b-ai: #7a4fb8; --b-meaning: #b4521b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151514; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a3a29b; --line: #3a3935;
+    --accent: #8fb0ff; --dot-dim: rgba(236,235,230,.10); --label-bg: rgba(21,21,20,.80);
+    --b-author: #6fd3a0; --b-ai: #c4a6f0; --b-meaning: #f0a070;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151514; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a3a29b; --line: #3a3935;
+  --accent: #8fb0ff; --dot-dim: rgba(236,235,230,.10); --label-bg: rgba(21,21,20,.80);
+  --b-author: #6fd3a0; --b-ai: #c4a6f0; --b-meaning: #f0a070;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.showf { position: relative; font-size: 13.5px; }
+.showf > summary { cursor: pointer; list-style: none; border: 1px solid var(--line); border-radius: 17px; padding: 0 12px; height: 34px; display: inline-flex; align-items: center; gap: 4px; background: var(--bg); white-space: nowrap; }
+.showf > summary::after { content: "▾"; color: var(--muted); }
+.showf > summary::-webkit-details-marker { display: none; }
+.showf #showsum { font-weight: 600; }
+.showbox { position: absolute; top: calc(100% + 6px); left: 0; z-index: 20; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 8px 4px; min-width: 260px; display: flex; flex-direction: column; }
+.showbox label { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.showbox label:hover { background: var(--soft); }
+.showbox small { margin-left: auto; color: var(--muted); }
+.searchbox { position: relative; display: inline-flex; gap: 6px; align-items: center; }
+.smode { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.smode button { white-space: nowrap; font: inherit; font-size: 13px; border: 0; background: var(--bg); color: var(--ink); padding: 5px 10px; cursor: pointer; }
+.smode button[aria-checked="true"] { background: var(--accent); color: #fff; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.simlink { font: inherit; font-size: 12.5px; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; white-space: nowrap; }
+.simlink:hover { text-decoration: underline; }
+.fine > summary { cursor: pointer; color: var(--accent); font-size: 13px; margin: 2px 0 6px; }
+#sugg li.none { cursor: default; color: var(--muted); }
+#sugg { position: absolute; top: 100%; left: 0; z-index: 10; margin: 4px 0 0; padding: 4px 0; list-style: none; min-width: 300px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
+#sugg[hidden] { display: none; }
+#sugg li { padding: 6px 12px; cursor: pointer; font-size: 14px; display: flex; justify-content: space-between; gap: 12px; }
+#sugg li[aria-selected="true"] { background: var(--line); }
+#sugg li small { color: var(--muted); }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 9px; padding: 0 7px; margin-left: 4px; vertical-align: 1px; border: 1px solid currentColor; }
+.b-author { color: var(--b-author); } .b-ai { color: var(--b-ai); } .b-meaning { color: var(--b-meaning); }
+header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+h1 { font-size: 17px; margin: 0; font-weight: 650; }
+.sub { color: var(--muted); font-size: 13px; margin: 0; flex-basis: 100%; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 14px; }
+input[type=search], select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 5px 8px; }
+input[type=search] { width: min(260px, 70vw); }
+label { display: inline-flex; gap: 6px; align-items: center; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main { position: relative; display: grid; grid-template-columns: 1fr 8px var(--side-w, 400px); min-height: 0; }
+#resizer { cursor: col-resize; background: var(--line); position: relative; touch-action: none; }
+#resizer::after { content: ""; position: absolute; left: 2px; top: 50%; width: 4px; height: 40px; margin-top: -20px; border-radius: 2px; background: var(--muted); opacity: .5; }
+#resizer:hover::after, #resizer:focus-visible::after, #resizer.drag::after { opacity: 1; background: var(--accent); }
+#wrap { position: relative; min-height: 0; overflow: hidden; touch-action: none; }
+canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+canvas.drag { cursor: grabbing; }
+#tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 8px; font-size: 13px; max-width: 280px; box-shadow: 0 2px 10px rgba(0,0,0,.12); display: none; }
+#tip b { font-weight: 600; }
+#tip span { color: var(--muted); }
+aside { border-left: 1px solid var(--line); background: var(--panel); overflow-y: auto; padding: 14px 16px; font-size: 14px; }
+aside h2 { font-size: 15px; margin: 0 0 6px; }
+aside h3 { font-size: 13px; margin: 16px 0 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+aside p { margin: 0 0 8px; }
+aside ol, aside ul { margin: 0; padding-left: 18px; }
+aside li { margin: 0 0 6px; }
+a { color: var(--accent); }
+button.linkish { all: unset; color: var(--accent); cursor: pointer; text-decoration: underline; }
+button.linkish:focus-visible { outline: 2px solid var(--accent); }
+.meta { color: var(--muted); font-size: 13px; }
+.legend { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.legend div { display: flex; gap: 8px; align-items: flex-start; }
+.sw { width: 11px; height: 11px; border-radius: 50%; flex: none; margin-top: 4px; }
+details.why { margin: 4px 0 2px; }
+.rec-controls { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 6px 0 10px; }
+.rec-controls .row { display: grid; grid-template-columns: 12px 1fr 92px; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; }
+.rec-controls input[type=range] { width: 92px; accent-color: var(--accent); }
+.rec-controls .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.rec-controls .presets button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 2px 9px; cursor: pointer; }
+.rec-controls .presets button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.stack { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); margin: 3px 0 2px; max-width: 480px; }
+.stack span { height: 100%; }
+.rec-score { font-size: 12px; color: var(--muted); }
+details.why summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+details.why[open] summary { margin-bottom: 6px; }
+.why-box { border-left: 2px solid var(--line); padding: 2px 0 4px 10px; font-size: 13px; }
+.why-box p { margin: 0 0 6px; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; margin: 0 3px 3px 0; font-size: 12px; }
+.sig { display: grid; grid-template-columns: 132px 1fr 64px; gap: 8px; align-items: center; margin: 3px 0; }
+.sig .track { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.sig .fill { height: 100%; background: var(--accent); }
+.sig small { color: var(--muted); font-size: 12px; text-align: right; white-space: nowrap; }
+#conbtn { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); color: var(--ink); background: var(--panel); border-radius: 16px; padding: 4px 12px; cursor: pointer; }
+#conbtn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--panel); }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 10px; }
+.tabs button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+.tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.cgroup { margin: 10px 0 4px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.cchips { display: flex; flex-wrap: wrap; gap: 5px; }
+.cchips button { font: inherit; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 1px 9px; cursor: pointer; line-height: 1.6; }
+.cchips button:hover, .cchips button:focus-visible { border-color: var(--accent); color: var(--accent); }
+.cchips small { color: var(--muted); margin-left: 3px; }
+.item { display: flex; gap: 10px; align-items: flex-start; }
+.item .txt { min-width: 0; flex: 1; align-self: baseline; }
+.item .thumb { align-self: flex-start; order: 2; }
+.thumb { flex: none; width: 64px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); background: var(--line); }
+.cover-lg { display: block; width: 100%; max-width: 360px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); margin: 0 0 10px; background: var(--line); }
+#tip img { display: block; width: 160px; height: 120px; object-fit: cover; border-radius: 4px; margin-bottom: 6px; }
+.summ { font-size: 13px; color: var(--muted); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ai-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--b-ai); border: 1px solid currentColor; border-radius: 6px; padding: 0 4px; margin-right: 5px; vertical-align: 1px; }
+.ai-box { background: var(--soft); border-radius: 10px; padding: 10px 12px; margin: 10px 0 12px; font-size: 14px; }
+.ai-box p { margin: 0 0 6px; }
+.ai-box .kwline { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+.ai-box .kwline .chip { font-size: 11.5px; }
+#tip .summ { -webkit-line-clamp: 3; margin-top: 4px; }
+.starts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 6px; }
+.start { text-align: left; font: inherit; color: var(--ink); background: var(--soft); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+button.start { cursor: pointer; }
+button.start:hover, button.start:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.start b { font-size: 14px; font-weight: 600; }
+.start span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.legend-box { margin-top: 18px; }
+.legend-box .legend { margin-top: 8px; }
+.legend-box .legend > div:hover { color: var(--accent); }
+.viewopts { position: absolute; left: 14px; bottom: 14px; z-index: 5; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); font-size: 13.5px; }
+.viewopts summary { cursor: pointer; padding: 8px 14px; font-weight: 600; list-style: none; }
+.viewopts summary::-webkit-details-marker { display: none; }
+.viewopts summary::before { content: "▸ "; color: var(--muted); }
+.viewopts[open] summary::before { content: "▾ "; }
+.viewopts .vrow { display: flex; justify-content: space-between; gap: 12px; padding: 0 14px 10px; color: var(--muted); }
+.panelbar { position: sticky; top: -20px; z-index: 3; margin: -20px -22px 12px; padding: 10px 22px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.panelbar .ctx { font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clearbtn { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+.clearbtn:hover, .clearbtn:focus-visible { border-color: var(--accent); color: var(--accent); }
+.clearbtn:disabled { opacity: .4; cursor: default; border-color: var(--line); color: var(--muted); }
+.panelbar .ctx { flex: 1; text-align: center; }
+#help { position: fixed; z-index: 50; max-width: 300px; background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 6px 24px rgba(0,0,0,.18); pointer-events: none; }
+#help[hidden] { display: none; }
+#help b { display: block; margin-bottom: 2px; }
+[data-help] { cursor: help; }
+button[data-help], input[data-help], select[data-help], label[data-help] { cursor: pointer; }
+.howto { font-size: 13px; margin: 4px 0 10px; }
+.howto summary { cursor: pointer; color: var(--accent); }
+.howto p, .howto li { color: var(--muted); margin: 4px 0; }
+#aboutbtn { font: inherit; font-size: 13.5px; border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
+#about { max-width: 680px; width: calc(100% - 32px); max-height: calc(100% - 48px); border: 1px solid var(--line); border-radius: 12px; padding: 0; background: var(--panel); color: var(--ink); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+#about::backdrop { background: rgba(0,0,0,.35); }
+#about .ab-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#about .ab-head h2 { margin: 0; font-size: 20px; }
+#about .ab-body { padding: 4px 20px 20px; font-size: 14px; line-height: 1.5; }
+#about h3 { font-size: 15px; margin: 18px 0 4px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+#about p, #about li { margin: 4px 0; }
+#about ul, #about ol { padding-left: 20px; margin: 4px 0; }
+#about table { border-collapse: collapse; font-size: 13px; margin: 6px 0; }
+#about td { padding: 2px 12px 2px 0; border-bottom: 1px solid var(--line); }
+#about .ab-close { font: inherit; font-size: 13.5px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+#askbtn { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--accent); color: var(--accent); background: var(--panel); border-radius: 16px; padding: 4px 12px; cursor: pointer; }
+#askbtn[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.chat-q { font-weight: 600; margin: 14px 0 6px; }
+.chat-a { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.chat-a p { margin: 0 0 8px; }
+.chat-a a.cite { font-weight: 600; text-decoration: none; }
+.chat-src { margin: 8px 0 0; padding-left: 20px; font-size: 13px; }
+.chat-src li { margin-bottom: 6px; }
+.chat-src .q { color: var(--muted); font-size: 12px; font-style: italic; }
+.chat-form textarea { width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; min-height: 60px; }
+.chat-form button, .chips button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px; padding: 3px 10px; cursor: pointer; }
+.chat-form .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.ai-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.note { color: var(--muted); margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
+.zoom { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+.zoom button { font: inherit; width: 34px; height: 34px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+@media (max-width: 760px) {
+  body { overflow: auto; height: auto; }
+  main { grid-template-columns: 1fr; }
+  #resizer { display: none; }
+  #wrap { height: 70vh; }
+  aside { border-left: 0; border-top: 1px solid var(--line); }
+  .searchbox { width: 100%; }
+  .searchbox input[type=search] { flex: 1; min-width: 0; width: auto; }
+}
+/* ===================== design layer (matches the slides) ===================== */
+:root {
+  --bg: #F6F4EE; --panel: #FCFBF8; --soft: #EFECE4; --map: #F1EEE6; --ink: #1B1F2A; --muted: #5A6070; --line: #E1DDD2;
+  --accent: #2D5BD7; --accent-soft: rgba(45,91,215,.08); --shadow: 0 8px 28px rgba(27,31,42,.12);
+  --serif: "EB Garamond", Georgia, serif; --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14161C; --panel: #1A1D24; --soft: #232731; --map: #111318; --ink: #ECEAE4; --muted: #A7ACB8; --line: #2E333E;
+    --accent: #8FB0FF; --accent-soft: rgba(143,176,255,.10); --shadow: 0 8px 28px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14161C; --panel: #1A1D24; --soft: #232731; --map: #111318; --ink: #ECEAE4; --muted: #A7ACB8; --line: #2E333E;
+  --accent: #8FB0FF; --accent-soft: rgba(143,176,255,.10); --shadow: 0 8px 28px rgba(0,0,0,.45);
+}
+body { font-family: var(--sans); font-size: 15px; background: var(--bg); }
+
+/* header */
+header { background: var(--panel); padding: 14px 20px 10px; gap: 10px 24px; border-bottom: 1px solid var(--line); box-shadow: 0 1px 0 rgba(27,31,42,.03); }
+.logo-wrap { display: flex; align-items: center; gap: 12px; margin-right: 8px; }
+.logo { flex: none; }
+.brand { display: flex; flex-direction: column; }
+h1 { font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.05; letter-spacing: -.2px; }
+.tagline { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.controls { gap: 8px 10px; font-size: 13.5px; }
+.controls > label, .searchbox > label { color: var(--muted); }
+input[type=search], select { height: 34px; border-radius: 9px; border-color: var(--line); background: var(--bg); padding: 0 10px; transition: border-color .15s, box-shadow .15s; }
+input[type=search]:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+input[type=search] { width: min(300px, 70vw); }
+input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; }
+#conbtn, #askbtn { height: 34px; border-radius: 17px; padding: 0 14px; font-size: 13.5px; transition: background .15s, color .15s, border-color .15s; }
+#conbtn { background: var(--bg); border-color: var(--line); }
+#conbtn:hover { border-color: var(--ink); }
+#askbtn { background: var(--accent); color: #fff; border-color: var(--accent); }
+#askbtn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.sub { font-size: 12.5px; margin-top: 2px; }
+#sugg { border-radius: 10px; box-shadow: var(--shadow); padding: 6px 0; }
+#sugg li { padding: 7px 14px; }
+#sugg li[aria-selected="true"], #sugg li:hover { background: var(--accent-soft); }
+
+/* map */
+#wrap { background: var(--map); }
+.zoom { right: 14px; bottom: 14px; gap: 0; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.zoom button { border: 0; border-radius: 0; border-bottom: 1px solid var(--line); width: 38px; height: 38px; background: var(--panel); font-size: 18px; }
+.zoom button:last-child { border-bottom: 0; }
+.zoom button:hover { background: var(--soft); }
+#tip { border-radius: 10px; box-shadow: var(--shadow); padding: 8px 10px; }
+#resizer { background: var(--line); }
+
+/* side panel */
+aside { background: var(--panel); padding: 20px 22px 28px; font-size: 14px; line-height: 1.5; }
+aside h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.1px; }
+aside h3 { font-size: 11.5px; letter-spacing: .08em; margin: 22px 0 8px; }
+aside ol, aside ul { padding-left: 22px; }
+aside ol > li, aside ul > li { padding: 8px 6px 9px 4px; margin: 0; border-bottom: 1px solid var(--line); border-radius: 6px; transition: background .12s; }
+aside ol > li:hover { background: var(--soft); }
+aside ol > li::marker { color: var(--muted); font-size: 12px; }
+aside a { color: var(--accent); text-decoration: none; }
+aside a:hover { text-decoration: underline; }
+.item .txt > a { font-weight: 500; }
+.thumb { width: 72px; height: 54px; border-radius: 6px; }
+.cover-lg { border-radius: 10px; box-shadow: var(--shadow); border: 0; margin-bottom: 14px; }
+.rec-controls { background: var(--soft); border: 0; border-radius: 12px; padding: 12px 14px; margin: 8px 0 14px; }
+.rec-controls .presets button { background: var(--panel); border-color: transparent; box-shadow: 0 1px 2px rgba(27,31,42,.08); }
+.rec-controls .presets button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.stack { height: 5px; margin-top: 6px; }
+.chat-a, .why-box { border-radius: 10px; }
+.chat-a { background: var(--soft); border: 0; }
+.chips button, .cchips button { background: var(--soft); border-color: transparent; }
+.chips button:hover, .cchips button:hover { background: var(--accent-soft); color: var(--accent); }
+.tabs button { background: var(--soft); border-color: transparent; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.note { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 24px; }
+#help { border-radius: 10px; box-shadow: var(--shadow); padding: 10px 12px; }
+.badge { padding: 1px 8px; }
+/* exposition view: compact header, readable result lists */
+.ex-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 4px; }
+.ex-head h2 { font-size: 21px; }
+.ex-head .meta { margin: 0; }
+.cover-sm { flex: none; width: 96px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--line); }
+aside h3#simhead { font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 20px 0 4px; line-height: 1.3; }
+aside ol > li, aside ul > li { padding: 12px 6px 12px 4px; }
+.item .txt > a { font-size: 15px; font-weight: 600; line-height: 1.3; }
+.item .meta { font-size: 12.5px; margin-top: 2px; }
+.summ { font-size: 13.5px; line-height: 1.45; color: var(--ink); opacity: .85; margin-top: 5px; -webkit-line-clamp: 3; }
+.rec-meta { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.rec-meta .stack { flex: 1; margin: 0; max-width: 220px; }
+.rec-meta .rec-score { white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-wrap"><svg class="logo" viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round"><path d="M12.5 18.5 Q7.5 20.5 4.5 25.5"/><path d="M14 19.5 Q9.5 24 7.5 30 Q6.5 33 8.5 33.5"/><path d="M16.5 20.5 Q14 28 12 35.5"/><path d="M18.8 21 Q17 29 15.5 34.5 Q15 37 17 37"/><path d="M21.2 21 Q23 29 24.5 34.5 Q25 37 23 37"/><path d="M23.5 20.5 Q26 28 28 35.5"/><path d="M26 19.5 Q30.5 24 32.5 30 Q33.5 33 31.5 33.5"/><path d="M27.5 18.5 Q32.5 20.5 35.5 25.5"/></g><path d="M11 16.5 C10 3.5, 30 3.5, 29 16.5 C29 21, 11 21, 11 16.5 Z" fill="var(--accent)"/><circle cx="16.3" cy="13.5" r="2.1" fill="#fff"/><circle cx="23.7" cy="13.5" r="2.1" fill="#fff"/><circle cx="16.8" cy="13.9" r="1" fill="#1d1d1b"/><circle cx="24.2" cy="13.9" r="1" fill="#1d1d1b"/><circle cx="4.5" cy="25.5" r="2.3" fill="#d2562d"/><circle cx="12" cy="35.5" r="2.3" fill="#1fa3b5"/><circle cx="28" cy="35.5" r="2.3" fill="#c99a1a"/><circle cx="35.5" cy="25.5" r="2.3" fill="#a347c4"/></svg><div class="brand"><h1>Research Catalogue Map</h1><span class="tagline">Related artistic research, and why it is related</span></div></div>
+  <div class="controls">
+    <div class="searchbox"><div class="smode" role="radiogroup" aria-label="What do you want to find?">
+        <button type="button" role="radio" aria-checked="true" data-smode="concept" data-help="Concept search|Find expositions about a topic (grief, walking, memory…). Found by author keyword, AI keyword or meaning, in any language.">Concept</button>
+        <button type="button" role="radio" aria-checked="false" data-smode="similar" data-help="Similarity search|Pick one exposition by its title and see the expositions most similar to it. You decide what “similar” means.">Similar to…</button></div>
+      <label for="q" class="vh">Search</label>
+      <input type="search" id="q" placeholder="a concept: grief, walking, memory…" autocomplete="off"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" aria-describedby="hits">
+      <ul id="sugg" role="listbox" aria-label="Suggestions" hidden></ul></div>
+    <details class="showf" id="showf"><summary data-help="Show|Which expositions are shown on the map, in search results and in similar lists: by where they are published.">Show: <span id="showsum">all published</span></summary>
+      <div class="showbox" role="group" aria-label="Show expositions">
+        <label data-help="Journals|Published in a journal on the Research Catalogue: JAR, RUUKKU, Journal of Sonic Studies, VIS and smaller ones. Some journals peer-review their submissions."><input type="checkbox" data-kind="0" checked> Journals <small data-kn="0"></small></label>
+        <label data-help="Institutional portals|Published in the portal of an art school or university (and a few conference portals)."><input type="checkbox" data-kind="1" checked> Institutional portals <small data-kn="1"></small></label>
+        <label data-help="Self-published|Published by the researchers themselves, not in a journal or portal."><input type="checkbox" data-kind="2" checked> Self-published <small data-kn="2"></small></label>
+        <!-- Public version: work in progress is not included (scripts/published_only.py), so the switch is hidden; the script code still reads it. -->
+        <label style="display:none" data-help="Work in progress|Not published yet: often unfinished, and some of it needs a login to open."><input type="checkbox" id="wip"> Work in progress <small data-kn="w"></small></label>
+      </div></details>
+    <label data-help="Covers on the map|When you zoom in, expositions with a cover image are drawn as round covers, with a ring in their colour. Images load from the Research Catalogue."><input type="checkbox" id="covers" checked> covers</label>
+    <button type="button" id="conbtn" hidden aria-pressed="false" data-help="Concepts|Browse 721 concepts made from the authors’ own keywords (used by 5+ authors, cleaned and merged across spellings and languages): by theme, most used, hidden (often untagged) or rising.">Concepts</button>
+    <button type="button" id="aboutbtn" aria-haspopup="dialog">About</button>
+    <button type="button" id="askbtn" aria-pressed="false" hidden data-help="Ask the catalogue|Ask in your own words. An AI answers only from the 8 best-matching expositions and cites each claim. Live demo only; it can be wrong.">Ask the catalogue</button>
+  </div>
+  <p class="sub">Each dot is an exposition; dots close together are about similar things. Drag to move, scroll to zoom, click a dot to see related work. Hover any control for an explanation.</p>
+</header>
+<dialog id="about" aria-labelledby="about-title">
+  <div class="ab-head"><h2 id="about-title">About this map</h2><button type="button" class="ab-close" id="aboutclose">Close</button></div>
+  <div class="ab-body">
+    <h3>The Research Catalogue</h3>
+    <p>The <a href="https://www.researchcatalogue.net/" target="_blank" rel="noopener">Research Catalogue</a> (RC) is an international online database for artistic research, run by the Society for Artistic Research. Artists and researchers publish <b>expositions</b> there: pages that combine text, images, video and sound. Art schools and journals such as the Journal for Artistic Research publish through it.</p>
+    <p>The RC search finds exact words. But keywords are free text: about half of the expositions have none, and most keywords are used only once. So related work often stays invisible, especially across languages. This map tries to make it visible, and lets you decide what “related” means.</p>
+
+    <h3>The data</h3>
+    <ul>
+      <li>A snapshot of the RC from <b>1 November 2026</b>: 7,055 expositions. Newer work is missing.</li>
+      <li>Placeholders, duplicates and portal landing pages are left out. This public version contains only the <b>2,988 published</b> expositions; work in progress is not included.</li>
+      <li>We used the title, abstract, author keywords, year, portal, status, the text of the pages, how many images, videos and sound files they use, and the cover image. Video and sound themselves are not analysed.</li>
+    </ul>
+
+    <h3>Licences and rights</h3>
+    <p>Every exposition belongs to its authors and carries their own licence. Of the published expositions shown here:</p>
+    <table><tr><td>All rights reserved</td><td>49%</td></tr><tr><td>CC BY-NC-ND (may be shared with credit, not commercially, not changed)</td><td>47%</td></tr><tr><td>Other Creative Commons or public domain</td><td>3%</td></tr></table>
+    <p>So this page shows only what is needed to find work: titles, author names, years, portals, author keywords, single shared words, and a link to each exposition. <b>Abstracts and texts are not shown</b>; read them on the RC. Cover images are loaded directly from the RC, not copied. The <b>AI summaries</b> are short descriptions written by an AI from the texts; they are always marked “AI”.</p>
+    <p>This is a research prototype from a hackathon, not an official service of the Research Catalogue. Our code is open source (MIT licence); the RC data, texts and images are not part of it.</p>
+
+    <h3>What we did</h3>
+    <ol>
+      <li><b>Cleaned the data</b> and kept what describes each exposition.</li>
+      <li><b>Placed every exposition by meaning:</b> an AI model turned the title, abstract and keywords, and separately the page texts, into embeddings (lists of numbers where similar meaning means close together). The map is these, flattened to 2D.</li>
+      <li><b>Seven kinds of similarity:</b> topic (meaning), full text (meaning), same words in the abstract, same words in the text, shared author keywords, media mix, and similar-looking covers. Each is scored by how unusual it is among random pairs, so you can mix them with the presets and sliders.</li>
+      <li><b>Concepts:</b> 726 terms built from the authors’ own keywords (used by at least 5 authors, cleaned, spellings and translations merged). Concept search finds expositions by author keyword, AI keyword or meaning.</li>
+      <li><b>AI summaries and keywords:</b> an AI read the whole text of 2,138 published expositions with enough text and wrote a one-line summary and 3–8 keywords from the concept list.</li>
+      <li><b>Ask the catalogue</b> (live demo only): your question is matched to the 8 best expositions, and an AI answers only from them, citing each one.</li>
+    </ol>
+
+    <h3>How</h3>
+    <p>All models are open-weights models running on the <a href="https://dhinfra.at" target="_blank" rel="noopener">DHinfra</a> cluster of the University of Graz (qwen3-embedding-8b, qwen3-vl-embedding-8b, qwen3-reranker-4b, deepseek-v4.1-flash). No data went to a commercial AI provider. Processing the whole catalogue once cost about €30. The map, search and sliders run in your browser without a server.</p>
+
+    <h3>Limits</h3>
+    <ul>
+      <li>Only text and cover images are analysed, not video or sound.</li>
+      <li>Long texts are cut after 5,000 words.</li>
+      <li>The 2D map bends distances; the lists are exact.</li>
+      <li>AI summaries and AI keywords can be wrong.</li>
+      <li>Similar is not always meaningful: identical journal covers look “extremely similar”. “Why similar?” shows the evidence.</li>
+    </ul>
+
+    <h3>Who</h3>
+    <p>Selina Galka and Daniele Pozzi, at <a href="https://crash-this.github.io/" target="_blank" rel="noopener">CRASH</a>, the Cultural Heritage Advanced Search Hackathon, Graz, 30 November – 1 December 2026.</p>
+  </div>
+</dialog>
+<main>
+  <div id="wrap">
+    <canvas id="c" aria-label="Map of expositions. Use the search field and the list on the right to browse with a keyboard."></canvas>
+    <div id="tip" role="presentation"></div>
+    <details class="viewopts"><summary data-help="View options|How the map is coloured and labelled.">View</summary>
+    <label class="vrow" data-help="Colour by|Colours the dots by theme (content groups), portal or journal, year, or publication status.">Colour by
+      <select id="colour">
+        <option value="theme">theme</option>
+        <option value="portal">portal</option>
+        <option value="year">year</option>
+        <option value="status">status</option>
+      </select></label>
+    <label class="vrow" data-help="Names on map|Themes: names of the 24 content regions. Concepts: finer topics from the shared vocabulary, placed where their expositions are. More appear when you zoom in.">Names on map
+      <select id="labels"><option value="themes">themes</option><option value="concepts">concepts</option><option value="none">none</option></select></label>
+    </details>
+    <div class="zoom">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">−</button>
+      <button id="zreset" aria-label="Reset view">⟲</button>
+    </div>
+  </div>
+  <div id="resizer" role="separator" aria-orientation="vertical" aria-label="Resize the results panel (arrow keys; double-click to reset)" tabindex="0"></div>
+  <aside id="side" aria-live="polite">
+    <p class="meta">Loading map…</p>
+  </aside>
+</main>
+<script src="map-data.js?v=202611301838"></script>
+<script src="rec-data.js?v=202611301838"></script>
+<script src="concept-data.js?v=202611301838"></script>
+<script src="summary-data.js?v=202611301838"></script>
+<script src="kind-data.js?v=202612011045"></script>
+<script src="author-data.js?v=202612011330"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("c"), ctx = canvas.getContext("2d"), wrap = $("wrap"), tip = $("tip"), side = $("side");
+  const data = window.MAP_DATA;
+  if (!data) { side.innerHTML = "<p>Could not load map-data.js. Run <code>python map.py</code> first; it writes that file next to this page.</p>"; return; }
+
+  const F = Object.fromEntries(data.fields.map((f, i) => [f, i]));
+  const P = data.points, T = data.themes, N = P.length;
+  const years = P.map(p => p[F.year]).filter(Boolean);
+  const y0 = Math.min(...years), y1 = Math.max(...years);
+
+  // ---- colours: theme hues spread around the wheel; portals from a fixed set; year sequential ----
+  const dark = () => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().toLowerCase() === "#151514";
+  const themeCol = T.map((_, i) => `hsl(${(i * 137.508) % 360} ${dark() ? 60 : 55}% ${dark() ? 62 : 45}%)`);
+  const portalPal = ["#2d6fd2","#d2562d","#2a9d6b","#a347c4","#c99a1a","#1fa3b5","#d1477f","#6b8e23","#7a5cd6","#b5651d","#3f7f9f"];
+  function yearCol(y) {
+    if (!y) return "#999";
+    const t = (y - y0) / Math.max(1, y1 - y0);
+    return `hsl(${220 - 190 * t} 65% ${dark() ? 50 + 15 * t : 35 + 15 * t}%)`;
+  }
+  const mode = () => $("colour").value;
+  function colourOf(p) {
+    switch (mode()) {
+      case "portal": return p[F.portal] < 0 ? "#9a988f" : portalPal[p[F.portal] % portalPal.length];
+      case "year": return yearCol(p[F.year]);
+      case "status": return p[F.status] === "published" ? "#2a9d6b" : "#c0703a";
+      default: return themeCol[p[F.theme]];
+    }
+  }
+
+  // ---- view state ----
+  let W = 0, H = 0, dpr = 1, scale = 1, ox = 0, oy = 0, base = 1;
+  let selected = -1, hover = -1, match = null;
+  function resize() {
+    const r = wrap.getBoundingClientRect(); dpr = window.devicePixelRatio || 1;
+    W = r.width; H = r.height; canvas.width = W * dpr; canvas.height = H * dpr;
+    base = Math.min(W, H) * 0.92; draw();
+  }
+  function reset() { scale = 1; ox = (W - base) / 2; oy = (H - base) / 2; draw(); }
+  const sx = (x) => ox + x * base * scale, sy = (y) => oy + y * base * scale;
+  // "Show" filter: published expositions by kind (kind-data.js: journal / portal / self), plus work in progress.
+  const KIND = (window.KIND_DATA && KIND_DATA.k) || null;
+  P.forEach((p, i) => { p.kind = KIND ? KIND[i] : -1; });
+  const showKind = [true, true, true];
+  const visible = (p) => p[F.status] === "published" ? (p.kind < 0 || showKind[p.kind]) : $("wip").checked;
+  const allPublished = () => showKind.every(Boolean);
+  const showLabel = () => { const names = ["journals", "portals", "self-published"], on = names.filter((_, k) => showKind[k]);
+    const pub = on.length === 3 ? "all published" : on.length ? on.join(", ") : "";
+    return [pub, $("wip").checked ? "work in progress" : ""].filter(Boolean).join(" + ") || "nothing"; };
+  // D6: published only by default; "include work in progress" switches to the list over all expositions
+  const visibleCounts = () => { const c = T.map(() => 0); P.forEach(p => { if (visible(p)) c[p[F.theme]]++; }); return c; };
+  const REC = window.REC_DATA || null;
+  // Slider recommender (Control). Each signal's score is a rarity against random pairs
+  // (1 = top 10%, 2 = top 1%, 3 = top 0.1%); the list ranks by the user's weighted mix.
+  const NS = REC ? REC.signals.length : 6;  // 7 with the cover-image signal
+  const SIG_COL = ["#2d5bd7", "#1fa3b5", "#d2562d", "#c99a1a", "#a347c4", "#6b8e23", "#d1477f"];
+  const pad = (a) => a.concat(Array(Math.max(0, NS - a.length)).fill(0)).slice(0, NS);
+  const PRESETS = {
+    "Meaning (embeddings)": pad([1, 1, 0, 0, 0, 0, 0]),
+    "Same words": pad([0, 0, 1, 1, 0.5, 0, 0]),
+    "Keywords": pad([0, 0, 0, 0, 1, 0, 0]),
+    ...(NS > 6 ? { "Looks (image embeddings)": pad([0, 0, 0, 0, 0, 0, 1]) } : {}),
+    "Balanced": pad([1, 1, 1, 1, 1, 1, 1]),
+  };
+  const SIG_HELP = [
+    "Compares what the title, abstract and keywords are about, using an AI language model (embeddings). Finds related work even if it uses different words or another language.",
+    "Compares the full page text in 400-word passages, using an AI language model (embeddings): two expositions are similar if their 3 best-matching passages are close in meaning. Catches shared content anywhere in the text; sometimes driven by shared biographies.",
+    "Counts rare words that both abstracts use (e.g. “photobook”, not “research”). Exact and transparent, but blind to synonyms and other languages.",
+    "The same word matching over the full text. Good at finding shared names, places and projects.",
+    "Overlap of the keywords the authors chose themselves. Strong when present, but almost half of the expositions have none.",
+    "Compares the mix of media: share of text, images, video, sound, PDFs. Finds expositions of a similar form (e.g. video essays), regardless of topic.",
+    "Compares the cover images with an AI image model (image embeddings). Finds covers that look alike (colours, layout); says nothing about the content. Only for expositions with a cover.",
+  ];
+  const PRESET_HELP = {
+    "Meaning (embeddings)": "What the expositions are about: topic and full-text meaning, compared with embeddings (an AI model places texts with similar meaning close together, even in different words or languages).",
+    "Same words": "Shared terminology, names and keywords: word matching instead of meaning.",
+    "Keywords": "Only the keywords the authors chose themselves.",
+    "Looks (image embeddings)": "Cover images that look alike, compared with an AI image model (image embeddings). Says nothing about the content.",
+    "Balanced": "All signals count equally.",
+  };
+  let weights = PRESETS["Meaning (embeddings)"].slice(), perAuthor = true, fineOpen = false;
+  try { const w = JSON.parse(localStorage.getItem("rc-map-weights")); if (Array.isArray(w) && w.length === NS) weights = w; } catch (e) {}
+  function recommend(i, n = 10) {
+    const cands = REC.cand[i], r = REC.rarity10, out = [];
+    const rar = r[i];
+    cands.forEach((j, c) => {
+      if (!visible(P[j])) return;
+      let num = 0, den = 0; const parts = [];
+      for (let k = 0; k < NS; k++) {
+        const v = rar[c * NS + k];
+        if (v < 0) { parts.push(null); continue; }  // signal not available (no full text)
+        num += weights[k] * v / 10; den += weights[k]; parts.push(weights[k] * v / 10);
+      }
+      if (den > 0) out.push({ j, score: num / den, parts, raw: rar.slice(c * NS, c * NS + NS) });
+    });
+    out.sort((a, b) => b.score - a.score || P[a.j][F.id] - P[b.j][F.id]);  // ties: stable by id
+    if (!perAuthor) return out.slice(0, n);
+    const seen = {}, res = [];
+    for (const o of out) { const a = REC.author[o.j]; if ((seen[a] = (seen[a] || 0) + 1) <= 2) res.push(o); if (res.length === n) break; }
+    return res;
+  }
+  const similar = (p) => {
+    if (REC) return recommend(P.indexOf(p)).map(o => o.j);
+    return $("wip").checked ? p[F.similar] : p[F.similar_pub];
+  };
+
+  function draw() {
+    if (!W) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = getComputedStyle(document.body).backgroundColor; ctx.fillRect(0, 0, W, H);
+    const r = Math.max(1.6, Math.min(5, 1.8 * Math.sqrt(scale)));
+    const dim = getComputedStyle(document.documentElement).getPropertyValue("--dot-dim");
+    const focus = selected >= 0 ? new Set([selected, ...similar(P[selected])]) : match;
+    for (let i = 0; i < N; i++) {
+      const p = P[i]; if (!visible(p)) continue;
+      ctx.fillStyle = focus && !focus.has(i) ? dim : colourOf(p);
+      ctx.beginPath(); ctx.arc(sx(p[F.x]), sy(p[F.y]), r, 0, 6.283); ctx.fill();
+    }
+    if (focus) for (const i of focus) {  // draw highlighted dots on top
+      const p = P[i]; if (!visible(p)) continue;
+      ctx.fillStyle = colourOf(p); ctx.beginPath(); ctx.arc(sx(p[F.x]), sy(p[F.y]), r + 1.5, 0, 6.283); ctx.fill();
+    }
+    drawCovers(focus);
+    const ink = getComputedStyle(document.body).color;
+    if (selected >= 0) {
+      const s = P[selected];
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.2; ctx.globalAlpha = .7;
+      for (const j of similar(s)) { ctx.beginPath(); ctx.moveTo(sx(s[F.x]), sy(s[F.y])); ctx.lineTo(sx(P[j][F.x]), sy(P[j][F.y])); ctx.stroke(); }
+      ctx.globalAlpha = 1; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(sx(s[F.x]), sy(s[F.y]), r + 5, 0, 6.283); ctx.stroke();
+    }
+    if (hover >= 0 && hover !== selected) {
+      ctx.strokeStyle = ink; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(sx(P[hover][F.x]), sy(P[hover][F.y]), r + 3, 0, 6.283); ctx.stroke();
+    }
+    if ($("labels").value === "concepts" && window.CONCEPT_DATA) drawConceptLabels(ink);
+    if ($("labels").value === "themes" && mode() === "theme") {
+      ctx.font = "600 12px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const bg = getComputedStyle(document.documentElement).getPropertyValue("--label-bg");
+      // Largest themes first; skip a label that would overlap one already drawn (zoom in to see it).
+      const placed = [], cnt = visibleCounts();
+      T.map((t, i) => ({ ...t, v: cnt[i] })).filter(t => t.v >= 10).sort((a, b) => b.v - a.v).forEach(t => {
+        const x = sx(t.x), y = sy(t.y); if (x < -100 || x > W + 100 || y < -20 || y > H + 20) return;
+        const w = ctx.measureText(t.name).width + 10, box = [x - w / 2, y - 10, x + w / 2, y + 10];
+        if (placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return;
+        placed.push(box);
+        ctx.fillStyle = bg; ctx.fillRect(x - w / 2, y - 9, w, 18);
+        ctx.fillStyle = ink; ctx.fillText(t.name, x, y);
+      });
+    }
+  }
+
+  // ---- hit testing with a coarse grid in data space ----
+  const G = 64, grid = Array.from({ length: G * G }, () => []);
+  P.forEach((p, i) => grid[Math.min(G - 1, p[F.y] * G | 0) * G + Math.min(G - 1, p[F.x] * G | 0)].push(i));
+  // ---- Cover images as circles when zoomed in (only those in view, at most 500, loaded lazily) ----
+  const coverCache = new Map(); let coverRedraw = false;
+  const coverRadius = () => Math.min(30, 4.5 * Math.sqrt(scale));
+  const coversOn = () => $("covers").checked && window.REC_DATA && REC_DATA.thumb;
+  function coverImage(i) {
+    let im = coverCache.get(i);
+    if (!im) {
+      im = new Image(); im.decoding = "async";
+      im.onload = () => { if (!coverRedraw) { coverRedraw = true; requestAnimationFrame(() => { coverRedraw = false; draw(); }); } };
+      im.onerror = () => { im.failed = true; };
+      im.src = coverUrl(i); coverCache.set(i, im);
+    }
+    return im.complete && im.naturalWidth && !im.failed ? im : null;
+  }
+  function drawCovers(focus) {
+    if (!coversOn()) return;
+    let R = coverRadius(), inView = [];
+    for (let i = 0; i < N; i++) {
+      const p = P[i]; if (!visible(p) || !coverUrl(i)) continue;
+      const x = sx(p[F.x]), y = sy(p[F.y]);
+      if (x > -R && x < W + R && y > -R && y < H + R) inView.push(i);
+    }
+    // Too many in view (or zoomed out): show only the highlighted ones (selection + its results), a bit larger.
+    if (scale < 2.5 || inView.length > 800) {
+      if (!focus || focus.size > 120) return;
+      inView = inView.filter(i => focus.has(i)); R = Math.max(R * 1.6, 12);
+    }
+    if (focus) inView.sort((a, b) => focus.has(a) - focus.has(b));  // highlighted ones on top
+    for (const i of inView) {
+      const p = P[i], x = sx(p[F.x]), y = sy(p[F.y]), im = coverImage(i);
+      const faded = focus && !focus.has(i);
+      ctx.save(); ctx.globalAlpha = faded ? 0.25 : 1;
+      ctx.beginPath(); ctx.arc(x, y, R, 0, 6.283); ctx.closePath();
+      if (im) {
+        ctx.save(); ctx.clip();
+        const s = Math.min(im.naturalWidth, im.naturalHeight);  // centre-crop to a square
+        ctx.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, x - R, y - R, 2 * R, 2 * R);
+        ctx.restore();
+      } else { ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--line"); ctx.fill(); }
+      ctx.lineWidth = focus && focus.has(i) ? 3 : 2; ctx.strokeStyle = colourOf(p); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  function nearest(mx, my) {
+    const x = (mx - ox) / (base * scale), y = (my - oy) / (base * scale);
+    const rad = (coversOn() ? Math.max(10, coverRadius()) : 10) / (base * scale); let best = -1, bd = rad * rad;
+    const gx0 = Math.max(0, (x - rad) * G | 0), gx1 = Math.min(G - 1, (x + rad) * G | 0);
+    const gy0 = Math.max(0, (y - rad) * G | 0), gy1 = Math.min(G - 1, (y + rad) * G | 0);
+    for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) for (const i of grid[gy * G + gx]) {
+      const p = P[i]; if (!visible(p)) continue;
+      const d = (p[F.x] - x) ** 2 + (p[F.y] - y) ** 2; if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+
+  // ---- side panel ----
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const portalName = (p) => p[F.portal] >= 0 ? data.portals[p[F.portal]] : "";
+  // Cover thumbnails (from poz's fetch_thumbnails.py, via rec-data.js). Signed RC links: they expire (8 Dec 2026).
+  const coverUrl = (i) => (window.REC_DATA && REC_DATA.thumb && REC_DATA.thumb[i]) || "";
+  const thumbImg = (i) => coverUrl(i) ? `<img class="thumb" src="${esc(coverUrl(i))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "";
+  // AI summaries (summarize.py, exported by export_summaries.py): always labelled "AI".
+  const SUMM = window.SUMMARY_DATA || { summary: {}, ai_keywords: {} };
+  const summaryOf = (i) => SUMM.summary[i] || "";
+  // Author names (author-data.js): "A", "A and B" or "A et al." in lists; all names in the exposition view.
+  const AUTH = window.AUTHOR_DATA || null;
+  const authorOf = (i) => (AUTH && AUTH.short[i]) || "";
+  const authorsFull = (i) => { const ns = AUTH ? (AUTH.full[i] || [AUTH.short[i]]).filter(Boolean) : [];
+    return ns.length > 6 ? ns.slice(0, 6).join(", ") + ` and ${ns.length - 6} more` : ns.join(", "); };
+  const AI_HELP = `AI summary|Written by an AI (${SUMM.model || "LLM"} on DHinfra Graz) from the whole text of the exposition, not from its abstract. It can be wrong; the author's own words are on the RC page.`;
+  const summLine = (i) => summaryOf(i) ? `<div class="summ"><span class="ai-tag" data-help="${esc(AI_HELP)}">AI</span>${esc(summaryOf(i))}</div>` : "";
+  const line = (i) => { const p = P[i]; return `<div class="item">${thumbImg(i)}<div class="txt"><a href="#id=${p[F.id]}">${esc(p[F.title] || "(untitled)")}</a>
+      <div class="meta">${[authorOf(i), p[F.year], portalName(p), p[F.status]].filter(Boolean).map(esc).join(" · ")} · <button type="button" class="simlink" data-sim="${i}" aria-label="Similar to ${esc(p[F.title] || "this exposition")}">similar →</button></div>${summLine(i)}</div></div>`; };
+
+  // "Why similar?": counted from the data in map.py, nothing generated.
+  function whyHtml(i, j) {
+    const w = data.why[`${Math.min(i, j)}-${Math.max(i, j)}`];
+    if (!w) return "";
+    const [raw, pct, kws, words] = w;
+    const sig = data.signals.map((name, k) => {
+      const v = pct[k];
+      const top = 100 - v;  // "top 0.4%" = higher than 99.6% of random pairs
+      const txt = v >= 50 ? `top ${top < 0.1 ? "0.1" : top < 10 ? top.toFixed(1) : Math.round(top)}%` : (raw[k] > 0 ? "typical" : "none");
+      const long = v >= 50 ? `higher than ${v.toFixed(1)}% of random pairs` : (raw[k] > 0 ? "about as similar as random pairs" : "nothing in common");
+      return `<div class="sig" title="${long} (raw score ${raw[k]})"><span>${esc(name)}</span><div class="track" role="img" aria-label="${esc(name)}: ${long}"><div class="fill" style="width:${v}%"></div></div><small>${txt}</small></div>`;
+    }).join("");
+    return `<details class="why"><summary>Why similar?</summary><div class="why-box">
+      <p><b>Shared keywords:</b> ${kws.length ? kws.map(k => `<span class="chip">${esc(k)}</span>`).join("") : "<span class=\"meta\">none</span>"}</p>
+      <p><b>Both mention:</b> ${words.length ? words.map(esc).join(" · ") : "<span class=\"meta\">no shared distinctive words</span>"}</p>
+      <p class="meta" style="margin:6px 0 2px">How unusual each kind of similarity is, compared with 200,000 random pairs:</p>
+      ${sig}</div></details>`;
+  }
+
+  const rarTxt = (v) => v <= 0 ? "typical" : `top ${(() => { const t = 100 * Math.pow(10, -v); return t < 0.1 ? t.toFixed(2) : t < 10 ? t.toFixed(1) : Math.round(t); })()}%`;
+  function recWhyHtml(i, o) {
+    const shared = REC.kw[i].filter(k => REC.kw[o.j].includes(k));
+    const w = data.why[`${Math.min(i, o.j)}-${Math.max(i, o.j)}`];
+    const sig = REC.labels.map((name, k) => {
+      const v = o.raw[k] / 10, na = o.raw[k] < 0, width = na ? 0 : Math.min(100, 100 * v / REC.cap[k]);
+      const txt = na ? "n/a" : rarTxt(v);
+      const long = na ? (k === 6 ? "not available: one of the two has no cover image" : "not available: one of the two has no full text") : (v <= 0 ? "about as similar as random pairs" : `as similar as the ${txt} of random pairs`);
+      return `<div class="sig" title="${long}"><span>${esc(name)}</span><div class="track" role="img" aria-label="${esc(name)}: ${long}"><div class="fill" style="width:${width}%;background:${SIG_COL[k]}"></div></div><small>${txt}</small></div>`;
+    }).join("");
+    return `<details class="why"><summary>Why similar?</summary><div class="why-box">
+      <p><b>Shared keywords:</b> ${shared.length ? shared.map(k => `<span class="chip">${esc(k)}</span>`).join("") : "<span class=\"meta\">none</span>"}</p>
+      ${w && w[3].length ? `<p><b>Both mention:</b> ${w[3].map(esc).join(" · ")}</p>` : ""}
+      ${REC.thumb && REC.thumb[i] && REC.thumb[o.j] ? `<p><b>Covers:</b></p><div style="display:flex;gap:8px;margin-bottom:6px">${[i, o.j].map(x => `<img src="${esc(REC.thumb[x])}" alt="Cover of ${esc(P[x][F.title])}" loading="lazy" style="width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--line)">`).join("")}</div>` : ""}
+      <p class="meta" style="margin:6px 0 2px">How rare each kind of similarity is among random pairs:</p>
+      ${sig}</div></details>`;
+  }
+
+  function recListHtml() {
+    const list = recommend(selected);
+    if (!list.length) return `<p class="meta">No results with these settings. Move at least one slider above zero.</p>`;
+    return `<ol>${list.map(o => {
+      const tot = o.parts.reduce((a, b) => a + (b || 0), 0) || 1;
+      const stack = o.parts.map((v, k) => v ? `<span style="width:${100 * v / tot}%;background:${SIG_COL[k]}" title="${esc(REC.labels[k])}"></span>` : "").join("");
+      return `<li>${line(o.j)}<div class="rec-meta"><div class="stack" data-help="Colour bar|Which signals carry this result: each colour is one signal (same colours as the sliders), its length is that signal’s share of the score." role="img" aria-label="Share of the score per signal: ${o.parts.map((v, k) => v ? `${REC.labels[k]} ${Math.round(100 * v / tot)}%` : "").filter(Boolean).join(", ")}">${stack}</div><div class="rec-score" data-help="Score|Weighted average of how unusual each similarity is (1 = top 10% of random pairs, 2 = top 1%, 3 = top 0.1%), with your slider weights.">score ${o.score.toFixed(2)}</div></div>${recWhyHtml(selected, o)}</li>`;
+    }).join("")}</ol>`;
+  }
+
+  function recControlsHtml() {
+    const active = Object.keys(PRESETS).find(k => PRESETS[k].every((v, i) => v === weights[i]));
+    return `<div class="rec-controls" role="group" aria-label="What does similar mean?">
+      <div class="presets">${Object.keys(PRESETS).map(k => `<button type="button" data-preset="${k}" aria-pressed="${k === active}" data-help="${esc(k)}|${esc(PRESET_HELP[k] || "")}">${k}</button>`).join("")}</div>
+      <details class="fine" ${fineOpen ? "open" : ""}><summary>Fine-tune: ${REC.labels.length} sliders</summary>
+      ${REC.labels.map((name, k) => `<div class="row"><span class="sw" style="background:${SIG_COL[k]};margin:0"></span><label for="w${k}" data-help="${esc(name)}|${esc(SIG_HELP[k] || "")}">${esc(name)}</label><input type="range" id="w${k}" data-help="${esc(name)}|${esc(SIG_HELP[k] || "")} Slider: how much this signal counts (0 = ignored)." min="0" max="1" step="0.25" value="${weights[k]}" aria-valuetext="${Math.round(weights[k] * 100)}%"></div>`).join("")}
+      <details class="howto"><summary>How does the ranking work?</summary>
+        <p>Each signal gives a score, but on very different scales (a keyword overlap of 0.1 is high, a media-mix score of 0.9 is common). So every score is turned into <b>how unusual it is</b>: compared with 50,000 random pairs of expositions.</p>
+        <ul><li><b>1</b> = as similar as the top 10% of random pairs</li><li><b>2</b> = top 1%</li><li><b>3</b> = top 0.1%</li></ul>
+        <p>The list is sorted by the average of these values, weighted by your sliders. A signal that is missing for a pair (no full text, no cover) is left out for that pair instead of counting as zero.</p>
+        <p>“Unusual” is not the same as “meaningful”: identical journal cover templates, for example, look extremely similar. “Why similar?” shows the evidence for each result.</p>
+      </details>
+      <label style="font-size:13px;margin-top:6px" data-help="At most 2 per author|Some authors have dozens of expositions in a series. This keeps one author from filling the whole list."><input type="checkbox" id="perauthor" ${perAuthor ? "checked" : ""}> at most 2 results per author</label>
+      </details>
+    </div>`;
+  }
+
+  function bindRec() {
+    const refresh = () => {
+      try { localStorage.setItem("rc-map-weights", JSON.stringify(weights)); } catch (e) {}
+      $("recList").innerHTML = recListHtml();
+      side.querySelectorAll("[data-preset]").forEach(b => b.setAttribute("aria-pressed", String(PRESETS[b.dataset.preset].every((v, i) => v === weights[i]))));
+      draw();
+    };
+    REC.labels.forEach((_, k) => $(`w${k}`).addEventListener("input", e => { weights[k] = +e.target.value; e.target.setAttribute("aria-valuetext", `${Math.round(weights[k] * 100)}%`); refresh(); }));
+    side.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+      weights = PRESETS[b.dataset.preset].slice();
+      REC.labels.forEach((_, k) => { $(`w${k}`).value = weights[k]; });
+      refresh();
+    }));
+    $("perauthor").addEventListener("change", e => { perAuthor = e.target.checked; refresh(); });
+    side.querySelector(".fine").addEventListener("toggle", e => { fineOpen = e.target.open; });
+  }
+
+  function legend() {
+    const cnt = visibleCounts();
+    if (mode() === "theme") return T.map((t, i) => ({ c: themeCol[i], t: `${t.name} (${cnt[i]})`, i })).filter(x => cnt[x.i] > 0).sort((a, b) => cnt[b.i] - cnt[a.i])
+      .map(x => `<div data-theme-i="${x.i}" style="cursor:pointer"><span class="sw" style="background:${x.c}"></span><span>${esc(x.t)}</span></div>`).join("")
+      + `<p class="meta" style="margin-top:8px">Each theme is a region of the map, named after the keywords most typical for it (author and AI keywords from the shared vocabulary, used by 3+ authors). Many of these keywords come from the AI, so the names reflect how the AI describes the expositions as much as how their authors do. Hover a theme to see it on the map.</p>`;
+    if (mode() === "portal") return data.portals.map((p, i) => `<div><span class="sw" style="background:${portalPal[i]}"></span>${esc(p)}</div>`).join("")
+      + `<div><span class="sw" style="background:#9a988f"></span>other / none</div>`;
+    if (mode() === "year") return [y0, Math.round((y0 + y1) / 2), y1].map(y => `<div><span class="sw" style="background:${yearCol(y)}"></span>${y}</div>`).join("");
+    return `<div><span class="sw" style="background:#2a9d6b"></span>published</div><div><span class="sw" style="background:#c0703a"></span>in progress, review, other</div>`;
+  }
+
+  // ---- "Ask the catalogue": only when the page is served by chat/server.py (the API key stays there) ----
+  let chatOpen = false, chatDraft = "", chatBusy = false;
+  const chatLog = [];  // {q, res} | {q, error} | {q, loading}
+  const EXAMPLES = ["Who works with walking and listening in forests?", "How do artists use AI as a collaborator?",
+                    "Expositions about grief and mourning", "Wie wird Improvisation in der Musikpädagogik erforscht?"];
+  if (location.protocol.startsWith("http")) {
+    fetch("/api/health").then(r => r.ok ? r.json() : null).then(j => { if (j && j.chat) $("askbtn").hidden = false; }).catch(() => {});
+  }
+  function fmtAnswer(text, sources) {
+    const byN = Object.fromEntries(sources.map(s => [s.n, s]));
+    return esc(text).split(/\n\s*\n/).map(par => `<p>${par.replace(/\n/g, "<br>")
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\[(\d+)\]/g, (m, n) => byN[n] ? `<a class="cite" href="#id=${byN[n].id}" title="${esc(byN[n].title)}">[${n}]</a>` : "")}</p>`).join("");
+  }
+  function chatHtml() {
+    let h = `<h2>Ask the catalogue</h2>
+      <p class="meta">Ask in your own words, in any language. The answer is written by an AI <b>only from the 8 expositions it found</b>, and every claim points to its source. ${$("wip").checked ? "Searching published work and work in progress." : "Searching published work only."}</p>`;
+    if (!chatLog.length) h += `<div class="chips">${EXAMPLES.map(q => `<button type="button" data-ex="${esc(q)}">${esc(q)}</button>`).join("")}</div>`;
+    for (const m of chatLog) {
+      h += `<p class="chat-q">${esc(m.q)}</p>`;
+      if (m.loading) { h += `<div class="chat-a" aria-busy="true"><p class="meta">Searching 37,345 passages, reranking, writing the answer… (usually 5–20 s)</p></div>`; continue; }
+      if (m.error) { h += `<div class="chat-a"><p>${esc(m.error)}</p></div>`; continue; }
+      const r = m.res;
+      h += `<div class="chat-a">${fmtAnswer(r.answer, r.sources)}
+        <p class="ai-note">AI answer (${esc(r.model.answer)} on DHinfra Graz), written only from the sources below. It can be wrong: check the sources.${r.invalid_citations_removed.length ? ` Removed ${r.invalid_citations_removed.length} citation(s) to sources that do not exist.` : ""} · ${(r.timing.embed + r.timing.retrieve + r.timing.rerank + r.timing.answer).toFixed(1)} s</p></div>
+        <ol class="chat-src">${r.sources.map(s => `<li><div class="item">${thumbImg(s.index)}<div class="txt"><a href="#id=${s.id}">${esc(s.title || "(untitled)")}</a> <span class="meta">${esc([authorOf(s.index), s.year].filter(Boolean).join(", "))}</span>${summLine(s.index)}</div></div>
+          ${s.cited ? `<span class="badge b-author">cited</span>` : `<span class="badge" style="color:var(--muted)">not cited</span>`}
+          ${s.passage ? `<div class="q">“${esc(s.passage)}”</div>` : ""}</li>`).join("")}</ol>`;
+    }
+    h += `<form class="chat-form" id="chatform"><label for="chatq" class="meta">Your question</label>
+      <textarea id="chatq" maxlength="500" placeholder="e.g. Who works with sound and walking?">${esc(chatDraft)}</textarea>
+      <div class="row"><span class="meta">Enter to send · Shift+Enter for a new line</span><button type="submit" ${chatBusy ? "disabled" : ""}>${chatBusy ? "Working…" : "Ask"}</button></div></form>`;
+    return h;
+  }
+  async function ask(q) {
+    q = q.trim(); if (q.length < 3 || chatBusy) return;
+    chatBusy = true; chatDraft = ""; const m = { q, loading: true }; chatLog.push(m); selected = -1; renderSide(); side.scrollTop = side.scrollHeight;
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, wip: $("wip").checked }) });
+      const j = await r.json();
+      delete m.loading; if (!r.ok) m.error = j.error || "The chat failed."; else { m.res = j; match = new Set(j.sources.map(s => s.index)); concept = null; }
+    } catch (e) { delete m.loading; m.error = "No connection to the chat server."; }
+    chatBusy = false; renderSide(); draw(); side.scrollTop = side.scrollHeight;
+  }
+  function bindChat() {
+    side.querySelectorAll("[data-ex]").forEach(b => b.addEventListener("click", () => ask(b.dataset.ex)));
+    const ta = $("chatq"); if (!ta) return;
+    ta.addEventListener("input", () => { chatDraft = ta.value; });
+    ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(ta.value); } });
+    $("chatform").addEventListener("submit", e => { e.preventDefault(); ask(ta.value); });
+  }
+  $("askbtn").addEventListener("click", () => {
+    pushNav();
+    chatOpen = !chatOpen; $("askbtn").setAttribute("aria-pressed", String(chatOpen));
+    if (chatOpen && conceptsOpen) { conceptsOpen = false; $("conbtn").setAttribute("aria-pressed", "false"); concept = null; }
+    if (chatOpen) { selected = -1; const last = chatLog.filter(m => m.res).pop(); match = last ? new Set(last.res.sources.map(s => s.index)) : null; }
+    else match = null;
+    renderSide(); draw(); if (chatOpen) { const ta = $("chatq"); if (ta) ta.focus(); }
+  });
+
+  // ---- Concepts as an entry point: browse by theme / most used / hidden / rising, and names on the map ----
+  let conceptsOpen = false, conceptTab = "theme", _cstats = null, _cstatsKey = "";
+  function conceptStats() {
+    const key = String($("wip").checked) + showKind.join();
+    if (_cstats && _cstatsKey === key) return _cstats;
+    const CD = window.CONCEPT_DATA, recent = (y) => y >= 2023;
+    const allVis = P.filter(visible), baseRecent = allVis.filter(p => recent(p[F.year])).length / Math.max(1, allVis.length);
+    _cstats = CD.concepts.map((c, ci) => {
+      const r = c.r.filter(x => visible(P[x[0]]));
+      const byTheme = {}; r.forEach(x => { const t = P[x[0]][F.theme]; byTheme[t] = (byTheme[t] || 0) + 1; });
+      const [theme, inTheme] = Object.entries(byTheme).sort((a, b) => b[1] - a[1])[0] || [-1, 0];
+      const pts = r.filter(x => P[x[0]][F.theme] === +theme).map(x => P[x[0]]);
+      const med = (k) => { const v = pts.map(p => p[k]).sort((a, b) => a - b); return v[v.length >> 1]; };
+      return { ci, term: c.term, n: r.length, theme: +theme, conc: r.length ? inTheme / r.length : 0,
+               x: pts.length ? med(F.x) : 0, y: pts.length ? med(F.y) : 0,
+               meaning: r.filter(x => x[2] === 0).length, kw: r.filter(x => x[2] !== 0).length,
+               strong: r.filter(x => x[2] === 0 && x[1] >= 5).length, rising: r.length ? (r.filter(x => recent(P[x[0]][F.year])).length / r.length) / baseRecent : 0 };
+    }).filter(s => s.n >= 3);
+    _cstatsKey = key; return _cstats;
+  }
+  function drawConceptLabels(ink) {
+    ctx.font = "italic 600 12px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--label-bg"), placed = [];
+    // Concepts that are concentrated in one region, biggest first; more appear as you zoom in.
+    conceptStats().filter(s => s.n >= 8 && s.conc >= 0.35).sort((a, b) => b.n - a.n).forEach(s => {
+      const x = sx(s.x), y = sy(s.y); if (x < -80 || x > W + 80 || y < -20 || y > H + 20) return;
+      const w = ctx.measureText(s.term).width + 10, box = [x - w / 2, y - 10, x + w / 2, y + 10];
+      if (placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return;
+      placed.push(box);
+      ctx.fillStyle = bg; ctx.fillRect(x - w / 2, y - 9, w, 18);
+      ctx.fillStyle = ink; ctx.fillText(s.term, x, y);
+    });
+  }
+  function chip(s, extra) { return `<button type="button" data-cc="${s.ci}" title="${s.n} expositions">${esc(s.term)}<small>${extra ?? s.n}</small></button>`; }
+  function conceptsHtml() {
+    const st = conceptStats(), tabs = { theme: "By theme", used: "Most used", hidden: "Hidden", rising: "Rising" };
+    let h = `<h2>Concepts</h2><p class="meta">${st.length} concepts made from the <b>authors’ own keywords</b>, cleaned and merged. Each finds expositions by author keyword, AI keyword or meaning. Hover a concept to see where its expositions are; click it to open them.</p>
+      <details class="howto"><summary>Where do the concepts come from?</summary>
+        <p>Every concept is a keyword that authors gave their expositions. Nothing is invented. We cleaned them in three steps:</p>
+        <ul><li><b>Shared only:</b> a keyword must be used by at least 5 different authors, so one author’s series or one course cannot add a term.</li>
+        <li><b>Noise removed:</b> institution and course tags (<i>ntnu</i>, <i>bachelor fine arts</i>) and catch-alls (<i>art</i>, <i>artistic research</i>) are left out.</li>
+        <li><b>Variants merged:</b> spellings and translations become one concept (<i>soundart</i> → <i>sound art</i>, <i>artificial intelligence</i> → <i>ai</i>), named after the form most authors use. An AI embedding model found the candidates, with a strict threshold so that different things (<i>clarinet</i>, <i>flute</i>) stay apart.</li></ul>
+        <p>AI is used in two other places, always labelled: an <b>AI keyword</b> means an AI read the whole text and picked the concept for an exposition whose author did not; <b>meaning only</b> means the exposition is close in meaning to the concept without any keyword for it.</p>
+      </details>
+      <div class="tabs" role="tablist">${Object.entries(tabs).map(([k, v]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === conceptTab}" data-help="${v}|${{ theme: "Each concept under the map theme where most of its expositions are.", used: "Concepts with the most expositions.", hidden: "Topics people write about but rarely tag: expositions clearly about the concept by meaning, without a keyword for it.", rising: "Concepts whose expositions are mostly from 2023–2026." }[k]}">${v}</button>`).join("")}</div>`;
+    if (conceptTab === "theme") {
+      const cnt = visibleCounts();
+      const groups = T.map((t, i) => ({ i, t, items: st.filter(s => s.theme === i).sort((a, b) => b.n - a.n) })).filter(g => g.items.length && cnt[g.i]).sort((a, b) => cnt[b.i] - cnt[a.i]);
+      h += `<p class="meta">Each concept sits under the map theme where most of its expositions are.</p>` + groups.map(g =>
+        `<div class="cgroup"><span class="sw" style="background:${themeCol[g.i]};margin:0"></span>${esc(g.t.name)}</div><div class="cchips">${g.items.slice(0, 18).map(s => chip(s)).join("")}${g.items.length > 18 ? `<small class="meta">+${g.items.length - 18} more</small>` : ""}</div>`).join("");
+    } else if (conceptTab === "used") {
+      h += `<p class="meta">Concepts with the most expositions.</p><div class="cchips">${[...st].sort((a, b) => b.n - a.n).slice(0, 60).map(s => chip(s)).join("")}</div>`;
+    } else if (conceptTab === "hidden") {
+      // Strong matches only (z >= 5): vague words ("reality", "creation") match a little of everything.
+      const hid = st.filter(s => s.kw >= 3 && s.strong >= 3).sort((a, b) => b.strong - a.strong).slice(0, 40);
+      h += `<p class="meta">Topics people write about but rarely tag: the number of expositions that are <b>clearly about the concept by meaning</b> (strong match), yet carry no author or AI keyword for it.</p><div class="cchips">${hid.map(s => chip(s, "+" + s.strong)).join("")}</div>`;
+    } else {
+      const ris = st.filter(s => s.n >= 8).sort((a, b) => b.rising - a.rising).slice(0, 40);
+      h += `<p class="meta">Concepts whose expositions are mostly recent (2023–2026), compared with the collection as a whole. 1.0× = as recent as everything else.</p><div class="cchips">${ris.map(s => chip(s, s.rising.toFixed(1) + "×")).join("")}</div>`;
+    }
+    return h;
+  }
+  function bindConcepts() {
+    side.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { conceptTab = b.dataset.tab; renderSide(); }));
+    side.querySelectorAll("[data-cc]").forEach(b => {
+      const ci = +b.dataset.cc, show = () => { match = new Set(CONCEPT_DATA.concepts[ci].r.map(x => x[0])); draw(); };
+      b.addEventListener("mouseenter", show); b.addEventListener("focus", show);
+      b.addEventListener("mouseleave", () => { match = null; draw(); }); b.addEventListener("blur", () => { match = null; draw(); });
+      b.addEventListener("click", () => conceptSearch(ci));
+    });
+  }
+  $("conbtn").addEventListener("click", () => {
+    pushNav();
+    conceptsOpen = !conceptsOpen; $("conbtn").setAttribute("aria-pressed", String(conceptsOpen));
+    if (conceptsOpen && chatOpen) { chatOpen = false; $("askbtn").setAttribute("aria-pressed", "false"); }
+    concept = null; match = null; selected = -1; renderSide(); draw();
+  });
+
+  // ---- Back: a small history of panel states (selection, concept, search, concepts list, chat) ----
+  const navStack = [];
+  function navSnap() {
+    return { selected, concept: typeof concept === "undefined" ? null : concept, match: match ? [...match] : null,
+             conceptsOpen, chatOpen, q: typeof qEl === "undefined" ? "" : qEl.value };
+  }
+  function pushNav() {
+    const sn = navSnap(), last = navStack[navStack.length - 1];
+    if (!last || JSON.stringify(last) !== JSON.stringify(sn)) navStack.push(sn);
+    if (navStack.length > 50) navStack.shift();
+  }
+  function goBack() {
+    const sn = navStack.pop(); if (!sn) return;
+    selected = sn.selected; concept = sn.concept; match = sn.match ? new Set(sn.match) : null;
+    conceptsOpen = sn.conceptsOpen; $("conbtn").setAttribute("aria-pressed", String(conceptsOpen));
+    chatOpen = sn.chatOpen; $("askbtn").setAttribute("aria-pressed", String(chatOpen));
+    qEl.value = sn.q;
+    const hash = selected >= 0 ? `#id=${P[selected][F.id]}` : concept !== null && window.CONCEPT_DATA ? `#c=${encodeURIComponent(CONCEPT_DATA.concepts[concept].term)}` : "";
+    history.replaceState(null, "", hash || location.pathname + location.search);
+    renderSide(); draw(); side.scrollTop = 0;
+  }
+
+  // "Clear results": back to the start view from any selection, search or concept.
+  function clearAll() {
+    pushNav();
+    selected = -1; concept = null; match = null;
+    if (typeof qEl !== "undefined") { qEl.value = ""; }
+    if (conceptsOpen) { conceptsOpen = false; $("conbtn").setAttribute("aria-pressed", "false"); }
+    history.replaceState(null, "", location.pathname + location.search);
+    renderSide(); draw(); side.scrollTop = 0;
+  }
+  function panelBar() {
+    let ctx = "";
+    if (selected >= 0) ctx = "Exposition";
+    else if (concept !== null && window.CONCEPT_DATA) ctx = `Concept: ${CONCEPT_DATA.concepts[concept].term}`;
+    else if (match) ctx = "Search results";
+    else if (conceptsOpen) ctx = "Concepts";
+    if (chatOpen && selected < 0) ctx = "Ask the catalogue";
+    const back = `<button type="button" class="clearbtn" id="navback" ${navStack.length ? "" : "disabled"} data-help="Back|Return to the previous view (exposition, concept, search…).">← Back</button>`;
+    const clear = ctx && !(chatOpen && selected < 0) ? `<button type="button" class="clearbtn" id="clearall" data-help="Clear results|Back to the start view. Shortcut: Esc.">✕ Clear results</button>` : "";
+    if (!ctx && !navStack.length) return "";
+    return `<div class="panelbar">${back}<span class="ctx">${esc(ctx)}</span>${clear}</div>`;
+  }
+
+  function renderSide() {
+    let h = panelBar();
+    if (chatOpen && selected < 0) {
+      h += chatHtml();
+    } else if (selected >= 0) {
+      const p = P[selected];
+      h += `<div class="ex-head">${coverUrl(selected) ? `<img class="cover-sm" src="${esc(coverUrl(selected))}" alt="Cover of ${esc(p[F.title] || "this exposition")}" onerror="this.remove()">` : ""}<div><h2>${esc(p[F.title] || "(untitled)")}</h2>
+        <p class="meta">${authorsFull(selected) ? `<b style="color:var(--ink)">${esc(authorsFull(selected))}</b><br>` : ""}${[p[F.year], portalName(p), p[F.status]].filter(Boolean).map(esc).join(" · ")}<br>Theme: ${esc(T[p[F.theme]].name)}</p></div></div>
+        ${(() => {
+          const sm = summaryOf(selected), aik = SUMM.ai_keywords[selected] || [], auk = (window.REC_DATA && REC_DATA.kw[selected]) || [];
+          if (!sm && !auk.length) return "";
+          return `<div class="ai-box">
+            ${sm ? `<p><span class="ai-tag" data-help="${esc(AI_HELP)}">AI</span><b>Summary:</b> ${esc(sm)}</p>` : `<p class="meta">No AI summary (too little text or not published).</p>`}
+            <p class="kwline"><b>Author keywords:</b> ${auk.length ? auk.map(k => `<span class="chip">${esc(k)}</span>`).join("") : "none"}</p>
+            ${aik.length ? `<p class="kwline"><span class="ai-tag" data-help="AI keywords|Chosen by the AI from the shared vocabulary (726 terms made from the authors’ own keywords, used by 5+ authors), after reading the whole text. Can be wrong.">AI</span><b>Keywords:</b> ${aik.map(k => `<span class="chip">${esc(k)}</span>`).join("")}</p>` : ""}
+          </div>`;
+        })()}
+        <p><a href="${esc(p[F.url])}" target="_blank" rel="noopener">Open in the Research Catalogue ↗</a></p>
+        ${REC ? `<h3 id="simhead">Similar expositions${$("wip").checked || !allPublished() ? ` (${esc(showLabel())})` : " (published only)"}</h3><p class="meta" style="margin-top:-4px">What should “similar” mean? Pick one:</p>${recControlsHtml()}<div id="recList">${recListHtml()}</div>
+        <p class="meta">Seven signals, each scored by how rare the similarity is among random pairs (1 = top 10%, 2 = top 1%, 3 = top 0.1%). The list ranks by your weighted mix; the coloured bar shows which signals carry each result. Lines on the map point to the top 10; 2D distance on the map is only approximate.</p>`
+        : `<h3>Most similar by topic${$("wip").checked ? "" : " (published)"}</h3><ol>${similar(p).map(j => `<li>${line(j)}${whyHtml(selected, j)}</li>`).join("")}</ol>
+        <p class="meta">Ranked by meaning (embedding of title + abstract + keywords). “Why similar?” shows the evidence: shared keywords, shared distinctive words, and for each signal how unusual the similarity is compared with 200,000 random pairs. Lines on the map point to the results; 2D distance on the map is only approximate.</p>`}
+`;
+    } else if (concept !== null && CON) {
+      const c = CON.concepts[concept], r = c.r.filter(x => visible(P[x[0]]));
+      const n = [0, 0, 0]; r.forEach(x => n[x[2]]++);
+      const langs = [...new Set(r.map(x => CON.lang[x[0]]).filter(Boolean))];
+      const badge = f => f === 1 ? `<span class="badge b-author" data-help="Author keyword|The author gave this keyword when publishing. This is what the RC keyword search finds.">author keyword</span>`
+        : f === 2 ? `<span class="badge b-ai" data-help="AI keyword|The author did not use this keyword, but an AI that read the whole text chose it from the shared vocabulary. Generated: can be wrong.">AI keyword</span>`
+        : `<span class="badge b-meaning" data-help="Meaning only (embeddings)|No author or AI keyword. Listed because its title, abstract, keywords and full text are unusually close in meaning to the concept, compared with embeddings. Often in another language or without keywords. Less certain than a keyword.">meaning only (embeddings)</span>`;
+      h += `<h2 id="hits">Concept: ${esc(c.term)}</h2>
+        <p class="meta">${r.length} expositions${c.variants.length ? ` · <span data-help="Merged variants|Other spellings or translations of this keyword used by authors. They count as the same concept.">also covers ${c.variants.map(esc).join(", ")}</span>` : ""} · ${langs.length} language${langs.length === 1 ? "" : "s"} (${langs.join(", ")})</p>
+        <p style="font-size:13px">${badge(1)} ${n[1]} &nbsp; ${badge(2)} ${n[2]} &nbsp; ${badge(0)} ${n[0]}</p>
+        <p class="meta">This concept is an author keyword${c.variants.length ? " (with its variants)" : ""}, used by at least 5 authors. A keyword search finds only the first group. Ranked by how close each exposition’s meaning (abstract and full text) is to the concept.</p>
+        <ol>${r.slice(0, 80).map(x => `<li>${line(x[0])}${badge(x[2])}</li>`).join("")}</ol>`;
+    } else if (conceptsOpen && !match) {
+      h += conceptsHtml();
+    } else if (match) {
+      const list = [...match].filter(i => visible(P[i]));
+      h += `<h2 id="hits">${list.length} title${list.length === 1 ? "" : "s"} containing “${esc($("q").value.trim())}”</h2><p class="meta">This matches letters in titles, not meaning.</p><ul>${list.slice(0, 60).map(i => `<li>${line(i)}</li>`).join("")}</ul>`
+        + (list.length > 60 ? `<p class="meta">Showing 60. Refine the search to narrow it down.</p>` : "");
+    } else {
+      const nVis = P.filter(visible).length, hasChat = !$("askbtn").hidden;
+      const BROAD = new Set(["performance", "collaboration", "composition", "music performance", "materiality", "embodiment", "art", "music", "research", "visual art", "aesthetics", "contemporary art", "artistic collaboration", "collaborative processes", "creative process"]);
+      const top = window.CONCEPT_DATA ? [...conceptStats()].filter(s => !BROAD.has(s.term)).sort((a, b) => b.n - a.n).slice(0, 14) : [];
+      h += `<h2>Explore the Research Catalogue</h2>
+        <p class="meta">${nVis.toLocaleString("en")} expositions shown (${esc(showLabel())}), placed on the map by what they are about: close dots are about similar things.</p>
+        <h3>How to start</h3>
+        <div class="starts">
+          <button type="button" class="start" data-start="search"><b>Search a concept</b><span>grief, walking, ceramics… found by meaning, in any language</span></button>
+          <button type="button" class="start" data-start="similar"><b>Find similar expositions</b><span>pick one by its title, then decide what “similar” means</span></button>
+          <button type="button" class="start" data-start="concepts"><b>Browse concepts</b><span>${window.CONCEPT_DATA ? CONCEPT_DATA.concepts.length : 721} topics from the authors’ own keywords, by theme, most used, hidden, rising</span></button>
+          <div class="start"><b>Click any dot</b><span>see related expositions and decide what “similar” means</span></div>
+          ${hasChat ? `<button type="button" class="start" data-start="ask"><b>Ask the catalogue</b><span>a question in your own words, answered with sources</span></button>` : ""}
+        </div>
+        ${top.length ? `<h3>Popular entry points</h3><div class="cchips">${top.map(s => `<button type="button" data-start-cc="${s.ci}">${esc(s.term)}<small>${s.n}</small></button>`).join("")}</div>` : ""}
+        <details class="howto legend-box" ${mode() !== "theme" ? "open" : ""}><summary>${mode() === "theme" ? `Themes on the map (${T.filter((_, i) => visibleCounts()[i] > 0).length})` : "Colours"}</summary><div class="legend">${legend()}</div></details>
+        <p class="meta" style="margin-top:10px">${$("wip").checked ? "Some work in progress may need a login to open." : "Use “Show” at the top to filter by journals, portals and self-published work."} Placeholders, duplicate abstracts and portal pages are left out.</p>`;
+    }
+    h += `<p class="note">How it is made: each exposition's title, abstract and keywords are turned into an embedding (qwen3-embedding-8b on DHinfra Graz), then flattened to 2D with t-SNE. Themes are k-means groups, named by their most typical keywords from the shared vocabulary (author and AI keywords, used by 3+ authors). Most of the counted keywords come from the AI, which read the whole texts; the theme names therefore reflect the AI’s description of the expositions as much as the authors’ own. Clusters are real; the distances <em>between</em> far-apart clusters are not meaningful. Data: Research Catalogue dump of 1 Nov 2026. <button type="button" class="simlink" data-about="1">More about the data, licences and method →</button></p>`;
+    side.innerHTML = h;
+    const ca = $("clearall"); if (ca) ca.addEventListener("click", clearAll);
+    const nb = $("navback"); if (nb) nb.addEventListener("click", goBack);
+    side.querySelectorAll("[data-start]").forEach(b => b.addEventListener("click", () => {
+      if (b.dataset.start === "search") { setSmode("concept"); qEl.focus(); }
+      if (b.dataset.start === "similar") { setSmode("similar"); qEl.focus(); }
+      if (b.dataset.start === "concepts") $("conbtn").click();
+      if (b.dataset.start === "ask") $("askbtn").click();
+    }));
+    side.querySelectorAll("[data-start-cc]").forEach(b => {
+      const ci = +b.dataset.startCc, show = () => { match = new Set(CONCEPT_DATA.concepts[ci].r.map(x => x[0])); draw(); };
+      b.addEventListener("mouseenter", show); b.addEventListener("focus", show);
+      b.addEventListener("mouseleave", () => { match = null; draw(); }); b.addEventListener("blur", () => { match = null; draw(); });
+      b.addEventListener("click", () => conceptSearch(ci));
+    });
+    side.querySelectorAll("[data-theme-i]").forEach(d => {
+      const ti = +d.dataset.themeI;
+      d.addEventListener("mouseenter", () => { match = new Set(P.flatMap((p, i) => p[F.theme] === ti ? [i] : [])); draw(); });
+      d.addEventListener("mouseleave", () => { match = null; draw(); });
+    });
+    const c = $("clear"); if (c) c.addEventListener("click", () => select(-1));
+    const bcp = $("backconcept"); if (bcp) bcp.addEventListener("click", () => { selected = -1; match = new Set(CONCEPT_DATA.concepts[concept].r.map(x => x[0])); renderSide(); draw(); history.replaceState(null, "", `#c=${encodeURIComponent(CONCEPT_DATA.concepts[concept].term)}`); });
+    const bc = $("backchat"); if (bc) bc.addEventListener("click", () => { select(-1); const last = chatLog.filter(m => m.res).pop(); match = last ? new Set(last.res.sources.map(s => s.index)) : null; draw(); });
+    if (chatOpen && selected < 0) bindChat();
+    if (conceptsOpen && selected < 0 && concept === null && !match) bindConcepts();
+    const bk = $("backcon"); if (bk) bk.addEventListener("click", () => { concept = null; match = null; qEl.value = ""; renderSide(); draw(); });
+    if (REC && selected >= 0) bindRec();
+  }
+
+  function select(i, centre) {
+    selected = i;
+    if (i >= 0 && centre) {
+      const p = P[i]; if (scale < 3) scale = 3;
+      ox = W / 2 - p[F.x] * base * scale; oy = H / 2 - p[F.y] * base * scale;
+    }
+    renderSide(); draw();
+    if (i >= 0) side.scrollTop = 0;
+  }
+
+  // ---- interaction ----
+  let drag = null, moved = false;
+  canvas.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, ox, oy }; moved = false; canvas.setPointerCapture(e.pointerId); canvas.classList.add("drag"); });
+  canvas.addEventListener("pointermove", e => {
+    const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      ox = drag.ox + dx; oy = drag.oy + dy; tip.style.display = "none"; draw(); return;
+    }
+    const i = nearest(mx, my);
+    if (i !== hover) { hover = i; draw(); }
+    if (i >= 0) {
+      const p = P[i];
+      tip.innerHTML = `${coverUrl(i) ? `<img src="${esc(coverUrl(i))}" alt="" onerror="this.remove()">` : ""}<b>${esc(p[F.title] || "(untitled)")}</b><br><span>${[authorOf(i), p[F.year], portalName(p)].filter(Boolean).map(esc).join(" · ")}</span>${summLine(i)}`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(mx + 14, W - tip.offsetWidth - 6) + "px";
+      tip.style.top = Math.min(my + 14, H - tip.offsetHeight - 6) + "px";
+    } else tip.style.display = "none";
+  });
+  canvas.addEventListener("pointerup", e => {
+    canvas.classList.remove("drag");
+    if (drag && !moved) { const r = canvas.getBoundingClientRect(); select(nearest(e.clientX - r.left, e.clientY - r.top), false); }
+    drag = null;
+  });
+  canvas.addEventListener("pointerleave", () => { hover = -1; tip.style.display = "none"; draw(); });
+  function zoomAt(f, mx, my) {
+    const ns = Math.min(60, Math.max(.5, scale * f)); f = ns / scale;
+    ox = mx - (mx - ox) * f; oy = my - (my - oy) * f; scale = ns; draw();
+  }
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault(); const r = canvas.getBoundingClientRect();
+    zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+  $("zin").onclick = () => zoomAt(1.5, W / 2, H / 2);
+  $("zout").onclick = () => zoomAt(1 / 1.5, W / 2, H / 2);
+  $("zreset").onclick = reset;
+
+  // ---- Search: concepts (by meaning, from concept-data.js) with autocomplete; title words as fallback ----
+  const CON = window.CONCEPT_DATA || null;
+  let concept = null, sugg = [], active = -1, qt, smode = "concept";
+  const qEl = $("q"), suggEl = $("sugg");
+  // Two kinds of search: "concept" (expositions about a topic) and "similar" (pick one exposition, see its similar list).
+  function setSmode(m) {
+    smode = m; qEl.value = ""; closeSugg();
+    document.querySelectorAll("[data-smode]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.smode === m)));
+    qEl.placeholder = m === "similar" ? "an exposition title: Photography Bound…" : "a concept: grief, walking, memory…";
+  }
+  document.querySelectorAll("[data-smode]").forEach(b => b.addEventListener("click", () => { setSmode(b.dataset.smode); qEl.focus(); }));
+  $("aboutbtn").addEventListener("click", () => $("about").showModal());
+  $("aboutclose").addEventListener("click", () => $("about").close());
+  $("about").addEventListener("click", e => { if (e.target === $("about")) $("about").close(); });  // click outside
+  side.addEventListener("click", e => { if (e.target.closest("[data-about]")) $("about").showModal(); });
+  function openSimilar(i) {
+    select(i, true);
+  }
+  side.addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) { e.preventDefault(); openSimilar(+b.dataset.sim); } });
+  function titleSugg(text) {
+    const words = text.toLowerCase().split(/\s+/).filter(Boolean); if (!words.length || text.trim().length < 2) return [];
+    const hits = P.flatMap((p, i) => visible(p) && words.every(w => (p[F.title] || "").toLowerCase().includes(w)) ? [i] : []);
+    const t = text.trim().toLowerCase();
+    return hits.sort((a, b) => ((P[b][F.title] || "").toLowerCase().startsWith(t) - (P[a][F.title] || "").toLowerCase().startsWith(t)) || (P[b][F.year] || 0) - (P[a][F.year] || 0)).slice(0, 10);
+  }
+  function titleSearch(text) {
+    if (!(match && concept === null && selected < 0) && text.trim()) pushNav();  // once per search, not per keystroke
+    const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+    concept = null;
+    match = words.length ? new Set(P.flatMap((p, i) => words.every(w => p[F.title].toLowerCase().includes(w)) ? [i] : [])) : null;
+    selected = -1; renderSide(); draw();
+  }
+  function conceptSearch(ci) {
+    pushNav();
+    concept = ci; const c = CON.concepts[ci];
+    qEl.value = c.term; closeSugg();
+    match = new Set(c.r.map(x => x[0]));
+    selected = -1; renderSide(); draw();
+    history.replaceState(null, "", `#c=${encodeURIComponent(c.term)}`);
+  }
+  function suggestions(text) {
+    const t = text.trim().toLowerCase(); if (!CON || t.length < 2) return [];
+    const scored = [];
+    CON.concepts.forEach((c, i) => {
+      const names = [c.term, ...c.variants];
+      const best = Math.min(...names.map(n => n.startsWith(t) ? 0 : n.split(/[\s-]/).some(w => w.startsWith(t)) ? 1 : n.includes(t) ? 2 : 9));
+      if (best < 9) scored.push([best, c.r.length, i]);
+    });
+    return scored.sort((a, b) => a[0] - b[0] || b[1] - a[1]).slice(0, 8).map(x => x[2]);
+  }
+  function renderSugg() {
+    const t = qEl.value.trim();
+    if (!t) return closeSugg();
+    if (smode === "similar") {
+      suggEl.innerHTML = sugg.length ? sugg.map((i, k) => `<li role="option" id="opt${k}" data-ex="${i}" aria-selected="${k === active}"><span>${esc(P[i][F.title] || "(untitled)")}</span><small>${esc([authorOf(i), P[i][F.year]].filter(Boolean).join(", "))}</small></li>`).join("")
+        : `<li class="none" aria-disabled="true">${t.length < 2 ? "Keep typing…" : "No title contains this"}</li>`;
+      suggEl.hidden = false; qEl.setAttribute("aria-expanded", "true");
+      qEl.setAttribute("aria-activedescendant", active >= 0 ? `opt${active}` : "");
+      suggEl.querySelectorAll("li[data-ex]").forEach(li => li.addEventListener("mousedown", e => { e.preventDefault(); pick(li); }));
+      return;
+    }
+    const opts = sugg.map((ci, k) => { const c = CON.concepts[ci];
+      return `<li role="option" id="opt${k}" data-ci="${ci}" aria-selected="${k === active}"><span>${esc(c.term)}</span><small>concept · ${c.r.filter(x => visible(P[x[0]])).length}</small></li>`; });
+    opts.push(`<li role="option" id="opt${sugg.length}" data-title="1" aria-selected="${active === sugg.length}"><span>Titles containing “${esc(t)}”</span><small>letters</small></li>`);
+    suggEl.innerHTML = opts.join(""); suggEl.hidden = false; qEl.setAttribute("aria-expanded", "true");
+    qEl.setAttribute("aria-activedescendant", active >= 0 ? `opt${active}` : "");
+    suggEl.querySelectorAll("li").forEach(li => li.addEventListener("mousedown", e => { e.preventDefault(); pick(li); }));
+  }
+  function closeSugg() { suggEl.hidden = true; qEl.setAttribute("aria-expanded", "false"); qEl.removeAttribute("aria-activedescendant"); active = -1; }
+  function pick(li) {
+    if (li.dataset.ex !== undefined) { const i = +li.dataset.ex; qEl.value = P[i][F.title] || ""; closeSugg(); openSimilar(i); }
+    else if (li.dataset.ci !== undefined) conceptSearch(+li.dataset.ci); else { closeSugg(); titleSearch(qEl.value); }
+  }
+  qEl.addEventListener("input", () => {
+    if (smode === "similar") { sugg = titleSugg(qEl.value); active = -1; renderSugg(); return; }
+    sugg = suggestions(qEl.value); active = -1; renderSugg();
+    clearTimeout(qt); qt = setTimeout(() => titleSearch(qEl.value), 150);  // live title matches while typing
+  });
+  qEl.addEventListener("keydown", e => {
+    const n = suggEl.hidden ? 0 : sugg.length + (smode === "similar" ? 0 : 1);
+    if (e.key === "ArrowDown" && n) { active = (active + 1) % n; renderSugg(); e.preventDefault(); }
+    else if (e.key === "ArrowUp" && n) { active = (active - 1 + n) % n; renderSugg(); e.preventDefault(); }
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      if (active >= 0 && n) pick(suggEl.querySelectorAll("li")[active]);
+      else if (smode === "similar") { if (sugg.length) pick(suggEl.querySelector("li[data-ex]") || { dataset: { ex: sugg[0] } }); }
+      else { const exact = CON && CON.concepts.findIndex(c => [c.term, ...c.variants].includes(qEl.value.trim().toLowerCase()));
+             if (exact >= 0) conceptSearch(exact); else { closeSugg(); titleSearch(qEl.value); } }
+    } else if (e.key === "Escape") closeSugg();
+  });
+  qEl.addEventListener("blur", () => setTimeout(closeSugg, 100));
+  ["colour", "wip", "labels", "covers"].forEach(id => $(id).addEventListener("change", () => { $("showsum").textContent = showLabel(); renderSide(); draw(); }));
+  document.querySelectorAll("[data-kind]").forEach(cb => cb.addEventListener("change", () => { showKind[+cb.dataset.kind] = cb.checked; $("showsum").textContent = showLabel(); renderSide(); draw(); }));
+  (() => { const n = { 0: 0, 1: 0, 2: 0, w: 0 }; P.forEach(p => { if (p[F.status] !== "published") n.w++; else if (p.kind >= 0) n[p.kind]++; });
+    document.querySelectorAll("[data-kn]").forEach(e => { e.textContent = n[e.dataset.kn].toLocaleString("en"); });
+    if (!KIND) document.querySelectorAll("[data-kind]").forEach(cb => { cb.disabled = true; }); })();
+  document.addEventListener("click", e => { const d = $("showf"); if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener("keydown", e => {
+    if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); goBack(); return; }
+    if ($("about").open) return;
+    if (e.key !== "Escape" || document.activeElement === qEl && !suggEl.hidden) return;
+    if (selected >= 0 || match || concept !== null || conceptsOpen) clearAll();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { themeCol.forEach((_, i) => themeCol[i] = `hsl(${(i * 137.508) % 360} ${dark() ? 60 : 55}% ${dark() ? 62 : 45}%)`); draw(); });
+
+  // Shareable links: #id=<exposition id> selects a dot, #q=<words> runs a search.
+  function fromHash() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get("q")) { $("q").value = h.get("q"); titleSearch(h.get("q")); }
+    if (h.get("c") && CON) { const ci = CON.concepts.findIndex(c => c.term === h.get("c")); if (ci >= 0) conceptSearch(ci); }
+    const i = P.findIndex(p => String(p[F.id]) === h.get("id"));
+    if (i >= 0) select(i, true);
+  }
+  const _select = select;
+  select = function (i, centre) {
+    if (i !== selected) pushNav();
+    _select(i, centre);
+    history.replaceState(null, "", i >= 0 ? `#id=${P[i][F.id]}` : location.pathname + location.search);
+  };
+
+  window.addEventListener("hashchange", fromHash);
+  // Adjustable results panel: drag the handle, or focus it and use the arrow keys; double-click resets.
+  (function () {
+    const rz = $("resizer"), main = rz.parentElement, MIN = 280, DEF = Math.round(Math.max(400, Math.min(520, innerWidth * 0.33)));
+    const maxW = () => Math.max(MIN, main.clientWidth - 320);  // keep at least 320 px of map
+    const setW = (w) => {
+      w = Math.round(Math.min(maxW(), Math.max(MIN, w)));
+      main.style.setProperty("--side-w", w + "px");
+      rz.setAttribute("aria-valuenow", w); rz.setAttribute("aria-valuemin", MIN); rz.setAttribute("aria-valuemax", maxW());
+      try { localStorage.setItem("rc-map-side-w", w); } catch (e) {}
+    };
+    let saved = DEF; try { saved = +localStorage.getItem("rc-map-side-w") || DEF; } catch (e) {}
+    setW(saved);
+    rz.addEventListener("pointerdown", e => {
+      rz.setPointerCapture(e.pointerId); rz.classList.add("drag");
+      const right = main.getBoundingClientRect().right;
+      const move = ev => setW(right - ev.clientX - 4);
+      const up = () => { rz.classList.remove("drag"); rz.removeEventListener("pointermove", move); rz.removeEventListener("pointerup", up); };
+      rz.addEventListener("pointermove", move); rz.addEventListener("pointerup", up);
+    });
+    rz.addEventListener("keydown", e => {
+      const cur = side.getBoundingClientRect().width, step = e.shiftKey ? 80 : 20;
+      if (e.key === "ArrowLeft") { setW(cur + step); e.preventDefault(); }
+      if (e.key === "ArrowRight") { setW(cur - step); e.preventDefault(); }
+      if (e.key === "Home") { setW(DEF); e.preventDefault(); }
+    });
+    rz.addEventListener("dblclick", () => setW(DEF));
+    window.addEventListener("resize", () => setW(side.getBoundingClientRect().width));
+  })();
+
+  // ---- Explanations: hover or focus any element with data-help="Title|Text" ----
+  const helpEl = document.createElement("div"); helpEl.id = "help"; helpEl.hidden = true; helpEl.setAttribute("role", "tooltip");
+  document.body.appendChild(helpEl);
+  function showHelp(el) {
+    const [t, ...rest] = el.dataset.help.split("|"); const txt = rest.join("|");
+    helpEl.innerHTML = `<b>${esc(t)}</b>${esc(txt)}`; helpEl.hidden = false;
+    const r = el.getBoundingClientRect(), hw = helpEl.offsetWidth, hh = helpEl.offsetHeight;
+    let x = Math.min(window.innerWidth - hw - 8, Math.max(8, r.left));
+    let y = r.bottom + 6; if (y + hh > window.innerHeight - 8) y = r.top - hh - 6;
+    helpEl.style.left = x + "px"; helpEl.style.top = y + "px";
+  }
+  const hideHelp = () => { helpEl.hidden = true; };
+  document.addEventListener("mouseover", e => { const el = e.target.closest("[data-help]"); if (el) showHelp(el); });
+  document.addEventListener("mouseout", e => { const el = e.target.closest("[data-help]"); if (el && !el.contains(e.relatedTarget)) hideHelp(); });
+  document.addEventListener("focusin", e => { const el = e.target.closest("[data-help]"); if (el) showHelp(el); else hideHelp(); });
+  document.addEventListener("focusout", hideHelp);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") hideHelp(); });
+  document.addEventListener("scroll", hideHelp, true);
+  // screen readers: expose the same text as a description
+  new MutationObserver(() => document.querySelectorAll("[data-help]:not([aria-description])").forEach(el => el.setAttribute("aria-description", el.dataset.help.replace("|", ": "))))
+    .observe(document.body, { childList: true, subtree: true });
+  document.querySelectorAll("[data-help]").forEach(el => el.setAttribute("aria-description", el.dataset.help.replace("|", ": ")));
+
+  new ResizeObserver(() => { const first = !W; resize(); if (first) { reset(); fromHash(); } }).observe(wrap);
+  renderSide();
+})();
+</script>
+</body>
+</html>

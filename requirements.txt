@@ -1,0 +1,5 @@
+ijson
+langdetect
+numpy
+scikit-learn
+scipy
