@@ -32,7 +32,7 @@ function parseCover(html) {
   const preview = html.match(/<div\b[^>]*class=["'][^"']*\bmeta-media-preview\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
   let image;
   let kind;
-  if (preview) {
+  if (preview && preview[1].trim()) {
     image = preview[1].match(/<img\b[^>]*\ssrc=["']([^"']+)["']/i)
       || preview[1].match(/\bdata-media--jwplayer-image-value=["']([^"']+)["']/i);
     if (!image) throw new Error("Cover preview has no image URL");
@@ -46,7 +46,9 @@ function parseCover(html) {
     throw new Error("Unexpected cover image host");
   }
   const expiration = url.searchParams.get("_expiration");
-  if (!expiration || !/^\d+$/.test(expiration)) throw new Error("Cover URL has no valid expiry");
+  // Unsigned images are static placeholders (e.g. the audio player icon), not covers.
+  if (!expiration) return null;
+  if (!/^\d+$/.test(expiration)) throw new Error("Cover URL has no valid expiry");
   const expiresAt = Number(expiration) * 1000;
   if (!Number.isSafeInteger(expiresAt) || expiresAt <= Date.now() + REFRESH_BEFORE) {
     throw new Error("Cover URL expires too soon");
@@ -64,6 +66,8 @@ async function fetchCover(id) {
     signal: AbortSignal.timeout(30000),
   });
   if (response.status === 404 || response.status === 410) return null;
+  // Unpublished or private expositions redirect to the login page.
+  if (response.url && new URL(response.url).pathname.startsWith("/auth/login")) return null;
   if (response.status === 403) throw new CoverUnavailableError(`Metadata request for ${id} returned HTTP 403`);
   if (!response.ok) throw new Error(`Metadata request for ${id} returned HTTP ${response.status}`);
   try {

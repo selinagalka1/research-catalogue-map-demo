@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { parseCover, shouldRefresh, main } = require("./refresh-covers.cjs");
+const { parseCover, shouldRefresh, fetchCover, main } = require("./refresh-covers.cjs");
 
 const day = 24 * 60 * 60 * 1000;
 const page = body => `<h2 class="meta-headline">Title</h2>${body}`;
@@ -38,10 +38,17 @@ test("uses the first image in the copyright section only when there is no cover"
 test("handles missing covers but rejects unexpected pages and unsafe or expired URLs", () => {
   assert.equal(parseCover(page("<p>No cover</p>")), null);
   assert.throws(() => parseCover("<h1>Login</h1>"), /not an exposition/);
-  assert.throws(() => parseCover(page('<div class="meta-media-preview"></div>')), /no image/);
+  assert.equal(parseCover(page('<div class="meta-media-preview"> </div>')), null);
+  assert.throws(() => parseCover(page('<div class="meta-media-preview"><p>x</p></div>')), /no image/);
   assert.throws(() => parseCover(page(preview("https://example.com/image?_expiration=9999999999"))), /host/);
-  assert.throws(() => parseCover(page(preview("/image"))), /expiry/);
+  assert.equal(parseCover(page(preview("/placeholder.jpg"))), null);
+  assert.throws(() => parseCover(page(preview("/image?_expiration=abc"))), /expiry/);
   assert.throws(() => parseCover(page(preview("/image?_expiration=1"))), /expires too soon/);
+});
+
+test("treats expositions redirected to the login page as having no cover", async t => {
+  t.mock.method(globalThis, "fetch", async () => Object.defineProperty(new Response("<h1>Login</h1>"), "url", { value: "https://www.researchcatalogue.net/auth/login" }));
+  assert.equal(await fetchCover(1), null);
 });
 
 test("refreshes positive and negative cache entries at their deadlines", () => {
